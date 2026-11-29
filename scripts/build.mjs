@@ -1,0 +1,312 @@
+// Build the static site into dist/. Reads content/*.json and public/.
+// Does not need the original art (run `npm run images` first for that).
+// BASE=/repo-name/ npm run build   for a GitHub Pages project site.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const BASE = (process.env.BASE || '/').replace(/\/?$/, '/');
+// Full site address, for the form's no-JavaScript redirect. Defaults to the real domain.
+const SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, '');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+
+const { works: allWorks, photos } = read('content/works.json');
+const IMGS = read('content/images.json');
+const T = read('content/text.json');
+
+const CATS = [
+  { id: 'paintings', title: 'Paintings', views: ['book', 'sheet', 'wall'], numerals: 'arabic' },
+  { id: 'life-drawings', title: 'Life Drawings', views: ['sheet', 'book'], numerals: 'roman' },
+  { id: 'portraits', title: 'Portraits', views: ['book', 'sheet'], numerals: 'arabic' },
+];
+const VIEW_NAMES = { book: 'book', sheet: 'contact sheet', wall: 'to scale' };
+
+// ---------- helpers ----------
+const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const url = (p = '') => BASE + p.replace(/^\//, '');
+const roman = (n) => [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']]
+  .reduce((acc, [v, r]) => { while (n >= v) { acc += r; n -= v; } return acc; }, '').toUpperCase();
+const sizeText = (s) => (s && s.h ? `${s.h} × ${s.w} cm` : '');
+const lower = (s = '') => s.charAt(0).toLowerCase() + s.slice(1);
+
+function img(rel, { sizes = '100vw', cls = '', alt = '', eager = false } = {}) {
+  const m = IMGS[rel];
+  if (!m) return `<!-- missing image ${esc(rel)} -->`;
+  const srcset = m.sizes.map((w) => `${url(`img/${m.slug}-${w}.webp`)} ${w}w`).join(', ');
+  const fallback = url(`img/${m.slug}-${m.sizes.find((w) => w >= 960) || m.sizes.at(-1)}.webp`);
+  return `<img class="${cls}" src="${fallback}" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--ar:${(m.width / m.height).toFixed(4)};background:${m.color}">`;
+}
+const ar = (rel) => (IMGS[rel] ? IMGS[rel].width / IMGS[rel].height : 1);
+
+// ---------- data ----------
+const sorters = {
+  paintings: (a, b) => (a.order ?? 0) - (b.order ?? 0) || (+b.year || 0) - (+a.year || 0) || a.title.localeCompare(b.title),
+  'life-drawings': (a, b) => (a.order ?? 0) - (b.order ?? 0) || 0,
+  portraits: (a, b) => (a.order ?? 0) - (b.order ?? 0) || (+b.year || 0) - (+a.year || 0),
+};
+const byCat = Object.fromEntries(CATS.map((c) => {
+  const list = allWorks.filter((w) => w.category === c.id && !w.hidden).sort(sorters[c.id]);
+  list.forEach((w, i) => { w.n = i + 1; w.plate = c.numerals === 'roman' ? roman(i + 1) : String(i + 1); w.cat = c; });
+  return [c.id, list];
+}));
+const workUrl = (w) => url(`${w.category}/${w.id}/`);
+const titleHtml = (w) => `‘${esc(w.title)}’`;
+const altText = (w) => [w.title, w.sitter && `portrait of ${w.sitter}`, w.year, w.medium && lower(w.medium), sizeText(w.size)].filter(Boolean).join(', ');
+const metaLine = (w) => [w.sitter, w.caption, w.medium && lower(w.medium), sizeText(w.size)].filter(Boolean).map(esc).join(' · ');
+
+// ---------- layout ----------
+const NAV = [
+  ['paintings/', 'paintings'], ['life-drawings/', 'life drawings'], ['portraits/', 'portraits'],
+  ['statement/', 'statement'], ['cv/', 'cv'], ['contact/', 'contact'],
+];
+function page({ title, desc = T.site.description, body, active = '', cls = '', og = '', home = false }) {
+  const full = title ? `${title} – ${T.site.name}` : `the art of ${T.site.name}`;
+  return `<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(desc)}">
+${og ? `<meta property="og:image" content="${og}">` : ''}
+<meta name="theme-color" content="#161514">
+<link rel="preload" href="${url('fonts/commissioner.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${url('site.css')}">
+<link rel="icon" href="${url('favicon.svg')}" type="image/svg+xml">
+<script defer src="${url('site.js')}"></script>
+</head>
+<body class="${cls}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  ${home ? '<span></span>' : `<a class="wordmark" href="${url()}">${esc(T.site.name.toLowerCase())}</a>`}
+  <nav aria-label="Main"><ul>${NAV.map(([href, label]) => `<li><a href="${url(href)}"${active === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul></nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="colophon">
+  <p>© ${new Date().getFullYear()} ${esc(T.site.name)} · ${esc(T.site.studio)}</p>
+</footer>
+</body>
+</html>
+`;
+}
+
+// ---------- gallery views ----------
+function viewSwitch(cat, current) {
+  if (cat.views.length < 2) return '';
+  return `<p class="views" aria-label="View">${cat.views.map((v, i) => {
+    const href = url(`${cat.id}/${i === 0 ? '' : v + '/'}`);
+    return v === current ? `<span aria-current="true">${VIEW_NAMES[v]}</span>` : `<a href="${href}">${VIEW_NAMES[v]}</a>`;
+  }).join('<span class="sep" aria-hidden="true"> · </span>')}</p>`;
+}
+function galleryHead(cat, view, extra = '') {
+  return `<header class="gallery-head">
+  <h1>${cat.title.toLowerCase()}</h1>
+  <p class="count">${byCat[cat.id].length} plates${extra}</p>
+  ${viewSwitch(cat, view)}
+</header>`;
+}
+
+function bookView(cat) {
+  const list = byCat[cat.id];
+  return galleryHead(cat, 'book') + `<div class="book">${list.map((w, i) => `
+<section class="leaf" id="${w.id}">
+  <figure class="plate">
+    <a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `min(86vw, calc(78vh * ${ar(w.image).toFixed(3)}))`, eager: i === 0 })}</a>
+    <figcaption>
+      <span class="plate-no">Plate ${w.plate}</span>
+      <span class="cap"><span class="t"><i>${titleHtml(w)}</i>${w.year ? `&ensp;${w.year}` : ''}</span><span class="m">${metaLine(w)}</span></span>
+    </figcaption>
+  </figure>
+</section>`).join('')}
+</div>`;
+}
+
+function sheetView(cat) {
+  const list = byCat[cat.id];
+  return galleryHead(cat, 'sheet') + `<ol class="sheet">${list.map((w) => `
+<li style="--ar:${ar(w.image).toFixed(4)}"><a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `calc(${ar(w.image).toFixed(3)} * 240px)` })}<span class="no">${w.plate}</span><span class="tt">${esc(w.title)}${w.year ? `, ${w.year}` : ''}</span></a></li>`).join('')}
+</ol>`;
+}
+
+function wallView(cat) {
+  const list = byCat[cat.id].filter((w) => w.size && w.size.h);
+  const missing = byCat[cat.id].length - list.length;
+  return galleryHead(cat, 'wall', ` · shown to scale`) + `
+<div class="wall" tabindex="0" aria-label="Paintings hung to scale. Scroll sideways.">
+  <div class="scalebar" aria-hidden="true"><span>1 m</span></div>
+  ${list.map((w) => `<figure class="hung" style="--h:${w.size.h};--w:${w.size.w}">
+    <a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `calc(${w.size.w} * 0.4vh)` })}</a>
+    <figcaption><i>${titleHtml(w)}</i> ${w.year}<br><span class="m">${sizeText(w.size)}</span></figcaption>
+  </figure>`).join('')}
+</div>
+${missing ? `<p class="note">${missing} work${missing > 1 ? 's have' : ' has'} no recorded size and ${missing > 1 ? 'are' : 'is'} not shown here.</p>` : ''}`;
+}
+
+// ---------- single work ----------
+function scaleGlyph(w) {
+  if (!w.size || !w.size.h) return '';
+  const k = 0.32; // px per cm
+  const fig = 175 * k, ch = w.size.h * k, cw = w.size.w * k;
+  const H = Math.max(fig, ch) + 2, W = cw + 26;
+  // canvas hung with its centre at 145 cm (gallery eye level), figure on the floor
+  const cy = H - 145 * k - ch / 2;
+  const fx = cw + 14, top = H - fig;
+  const head = 11 * k;
+  return `<svg class="scale" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}" aria-hidden="true">
+  <rect x="0.5" y="${Math.max(0.5, cy).toFixed(1)}" width="${(cw - 1).toFixed(1)}" height="${(ch - 1).toFixed(1)}" />
+  <circle cx="${fx + 4}" cy="${(top + head).toFixed(1)}" r="${head.toFixed(1)}" />
+  <path d="M${fx + 4} ${(top + head * 2).toFixed(1)} V${(H - fig * 0.48).toFixed(1)} M${fx} ${(top + fig * 0.22).toFixed(1)} L${fx + 4} ${(top + fig * 0.18).toFixed(1)} L${fx + 8} ${(top + fig * 0.22).toFixed(1)} M${fx + 4} ${(H - fig * 0.48).toFixed(1)} L${fx + 1.5} ${H - 0.5} M${fx + 4} ${(H - fig * 0.48).toFixed(1)} L${fx + 6.5} ${H - 0.5}" />
+</svg>`;
+}
+
+function workPage(w) {
+  const list = byCat[w.category];
+  const prev = list[w.n - 2], next = list[w.n];
+  const all = [w.image, ...w.details.map((d) => d.image)];
+  const thumbs = all.length > 1 ? `<ul class="details" aria-label="Views">${all.map((rel, i) => `
+    <li><button type="button" data-src="${esc(rel)}" aria-pressed="${i === 0}" aria-label="${i === 0 ? 'Full work' : `Detail ${roman(i).toLowerCase()}`}">${img(rel, { alt: '', sizes: `calc(${ar(rel).toFixed(3)} * 80px)` })}<span>${i === 0 ? 'full work' : `detail ${roman(i).toLowerCase()}`}</span></button></li>`).join('')}</ul>` : '';
+  const data = Object.fromEntries(all.map((rel) => {
+    const m = IMGS[rel];
+    return [rel, { srcset: m.sizes.map((x) => `${url(`img/${m.slug}-${x}.webp`)} ${x}w`).join(', '), ar: (m.width / m.height).toFixed(4), w: m.width, h: m.height, color: m.color }];
+  }));
+  const body = `
+<article class="work" data-prev="${prev ? workUrl(prev) : ''}" data-next="${next ? workUrl(next) : ''}" data-up="${url(`${w.category}/`)}#${w.id}">
+  <figure class="plate solo">
+    ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - 230px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main' })}
+  </figure>
+  <div class="label">
+    ${scaleGlyph(w)}
+    <div>
+      <h1><i>${titleHtml(w)}</i>${w.year ? `<span class="yr">&ensp;${w.year}</span>` : ''}</h1>
+      ${metaLine(w) ? `<p class="m">${metaLine(w)}</p>` : ''}
+      <p class="plate-no">Plate ${w.plate} of ${list.length} · <a href="${url(`${w.category}/`)}#${w.id}">${w.cat.title.toLowerCase()}</a></p>
+      <p class="enquire"><a href="${url('contact/')}?work=${encodeURIComponent(`‘${w.title}’${w.year ? ` ${w.year}` : ''}`)}">enquire about this work</a></p>
+    </div>
+  </div>
+  ${thumbs}
+  <nav class="pager" aria-label="Plates">
+    ${prev ? `<a rel="prev" href="${workUrl(prev)}"><span aria-hidden="true">←</span> ${esc(prev.title)}</a>` : '<span></span>'}
+    ${next ? `<a rel="next" href="${workUrl(next)}">${esc(next.title)} <span aria-hidden="true">→</span></a>` : '<span></span>'}
+  </nav>
+  <script type="application/json" class="views-data">${JSON.stringify(data)}</script>
+</article>`;
+  const ogImg = IMGS[w.image] ? url(`img/${IMGS[w.image].slug}.jpg`) : '';
+  return page({ title: w.title, desc: altText(w), body, active: `${w.category}/`, cls: 'is-work', og: ogImg });
+}
+
+// ---------- text pages ----------
+function homePage() {
+  const c = allWorks.find((w) => w.id === T.home.cover);
+  const counts = CATS.map((cat) => `<li><a href="${url(cat.id + '/')}"><span>${cat.title.toLowerCase()}</span><span class="dots" aria-hidden="true"></span><span class="n">${byCat[cat.id].length}</span></a></li>`).join('')
+    + ['statement', 'cv', 'contact'].map((p) => `<li><a href="${url(p + '/')}"><span>${p}</span></a></li>`).join('');
+  const body = `
+<section class="cover" style="--car:${ar(c.image).toFixed(4)}">
+  <h1>the art of ${esc(T.site.name)}</h1>
+  <figure class="plate">
+    <a href="${workUrl(c)}">${img(c.image, { alt: altText(c), sizes: 'min(92vw, 1200px)', eager: true })}</a>
+    <figcaption><i>${titleHtml(c)}</i>&ensp;${c.year}</figcaption>
+  </figure>
+</section>
+<section class="contents" aria-label="Contents">
+  <h2>contents</h2>
+  <ol>${counts}</ol>
+</section>
+<blockquote class="epigraph"><p>“${esc(T.home.epigraph)}”</p><footer><a href="${url('statement/')}">artist statement</a></footer></blockquote>`;
+  return page({ body, home: true, cls: 'is-home', og: url(`img/${IMGS[c.image].slug}.jpg`) });
+}
+
+function statementPage() {
+  const s = T.statement;
+  const ph = photos.map((p) => `<figure class="plate small">${img(p.image, { alt: p.caption, sizes: '(max-width: 700px) 92vw, 34rem' })}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+  const body = `<article class="prose">
+  <h1>${s.title.toLowerCase()} <span class="yr">${s.year}</span></h1>
+  ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
+  <p class="sign"><i>${esc(T.site.name)}</i>, Rosebank ${s.year}</p>
+  <hr>
+  <blockquote class="quote">${s.quote.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
+  <div class="photos">${ph}</div>
+</article>`;
+  return page({ title: s.title, body, active: 'statement/' });
+}
+
+function cvPage() {
+  const c = T.cv;
+  const rows = (r) => r.map(([y, items]) => `<div class="row"><dt>${esc(y)}</dt><dd>${[].concat(items).map((i) => `<p>${esc(i)}</p>`).join('')}</dd></div>`).join('');
+  const body = `<article class="prose cv">
+  <h1>${c.title.toLowerCase()}</h1>
+  <h2 class="name">${esc(T.site.name)}</h2>
+  <dl>${rows(c.facts)}</dl>
+  ${c.sections.map((s) => `<h2>${s.heading.toLowerCase()}</h2><dl>${rows(s.rows)}</dl>`).join('\n  ')}
+  <p class="sign">${esc(c.closing)}</p>
+</article>`;
+  return page({ title: 'CV', body, active: 'cv/' });
+}
+
+// The form posts to a form service (Web3Forms), which emails Soren.
+// His address lives only in that service, never in the site or the repo.
+// The access key is meant to be public. Set it in content/text.json → contact.accessKey.
+function contactPage() {
+  const c = T.contact;
+  const ready = Boolean(c.accessKey);
+  const body = `<article class="prose contact">
+  <h1>contact</h1>
+  <p>${esc(c.intro)}</p>
+  <form class="enquiry" method="post" action="${esc(c.endpoint)}" data-ready="${ready}">
+    <input type="hidden" name="access_key" value="${esc(c.accessKey)}">
+    <input type="hidden" name="from_name" value="${esc(T.site.name)} website">
+    <input type="hidden" name="redirect" value="${esc(`${SITE_URL || `https://${T.site.domain}`}/contact/thanks/`)}" data-thanks="${url('contact/thanks/')}">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="field"><label for="f-name">name</label><input id="f-name" name="name" autocomplete="name" required></p>
+    <p class="field"><label for="f-email">email</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+    <p class="field"><label for="f-subject">about</label><input id="f-subject" name="subject" placeholder="a work, a commission, a studio visit"></p>
+    <p class="field"><label for="f-message">message</label><textarea id="f-message" name="message" rows="7" required></textarea></p>
+    <p class="send"><button type="submit">send</button><span class="status" role="status" aria-live="polite"></span></p>
+  </form>
+  <p class="m">${esc(T.site.studio)}</p>
+</article>`;
+  return page({ title: 'Contact', body, active: 'contact/' });
+}
+
+function thanksPage() {
+  const body = `<article class="prose contact">
+  <h1>thank you</h1>
+  <p>Your message has been sent. Soren will reply by email.</p>
+  <p><a href="${url('paintings/')}">Return to the paintings</a></p>
+</article>`;
+  return page({ title: 'Thank you', body, active: 'contact/' });
+}
+
+// ---------- write ----------
+function write(rel, html) {
+  const f = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+}
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
+fs.cpSync(path.join(ROOT, 'src'), DIST, { recursive: true });
+
+write('index.html', homePage());
+for (const cat of CATS) {
+  const render = { book: bookView, sheet: sheetView, wall: wallView };
+  cat.views.forEach((v, i) => {
+    write(i === 0 ? `${cat.id}/index.html` : `${cat.id}/${v}/index.html`,
+      page({ title: cat.title, body: render[v](cat), active: `${cat.id}/`, cls: `is-${v}` }));
+  });
+  for (const w of byCat[cat.id]) write(`${cat.id}/${w.id}/index.html`, workPage(w));
+}
+write('statement/index.html', statementPage());
+write('cv/index.html', cvPage());
+write('contact/index.html', contactPage());
+write('contact/thanks/index.html', thanksPage());
+write('404.html', page({ title: 'Not found', body: `<article class="prose"><h1>page not found</h1><p><a href="${url()}">Return to the cover</a></p></article>` }));
+fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+
+const n = CATS.reduce((a, c) => a + byCat[c.id].length, 0);
+console.log(`Built ${n} works into dist/ (base ${BASE})`);

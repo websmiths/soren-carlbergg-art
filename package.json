@@ -1,0 +1,15 @@
+{
+  "name": "soren-carlbergg-art",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scan": "node scripts/scan.mjs",
+    "images": "node scripts/images.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve dist -l 4321"
+  },
+  "devDependencies": {
+    "@fontsource-variable/commissioner": "^5.3.0",
+    "sharp": "^0.34.5"
+  }
+}

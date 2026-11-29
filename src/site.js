@@ -1,0 +1,106 @@
+// Small touches only. The site works without this file.
+document.documentElement.classList.add('js');
+
+// Fade each plate in once, when it has loaded and is on screen.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const img = e.target;
+      const show = () => img.classList.add('in');
+      img.complete ? show() : img.addEventListener('load', show, { once: true });
+      io.unobserve(img);
+    }
+  }, { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.leaf img, .sheet img, .hung img, .cover img, .solo img').forEach((img) => {
+    if (img.getAttribute('fetchpriority') === 'high') return; // first plate on the page: show at once
+    img.classList.add('fade');
+    io.observe(img);
+  });
+}
+
+const typing = (e) => /input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey;
+
+// Single work: ←/→ for previous/next, Esc back to the gallery, detail switching.
+const work = document.querySelector('.work');
+if (work) {
+  addEventListener('keydown', (e) => {
+    if (typing(e)) return;
+    const go = { ArrowLeft: work.dataset.prev, ArrowRight: work.dataset.next, Escape: work.dataset.up }[e.key];
+    if (go) location.href = go;
+  });
+  const data = JSON.parse(work.querySelector('.views-data').textContent);
+  const main = work.querySelector('img.main');
+  work.querySelectorAll('.details button').forEach((btn) => btn.addEventListener('click', () => {
+    const v = data[btn.dataset.src];
+    main.srcset = v.srcset; main.width = v.w; main.height = v.h;
+    main.style.setProperty('--ar', v.ar); main.style.background = v.color;
+    main.sizes = `min(92vw, calc((100vh - 230px) * ${v.ar}))`;
+    work.querySelectorAll('.details button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+}
+
+// Book: j/k or ↓/↑ step from plate to plate.
+const leaves = [...document.querySelectorAll('.leaf')];
+if (leaves.length) {
+  addEventListener('keydown', (e) => {
+    if (typing(e)) return;
+    const dir = { j: 1, k: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!dir) return;
+    const mid = innerHeight / 2;
+    let i = leaves.findIndex((l) => l.getBoundingClientRect().bottom > mid);
+    i = Math.max(0, Math.min(leaves.length - 1, i + dir));
+    e.preventDefault();
+    leaves[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+}
+
+// Wall: let a normal mouse wheel scroll the row sideways.
+const wall = document.querySelector('.wall');
+if (wall) {
+  wall.addEventListener('wheel', (e) => {
+    if (getComputedStyle(wall).flexDirection === 'column') return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { wall.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+  wall.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { wall.scrollBy({ left: d * innerWidth * 0.5, behavior: reduce ? 'auto' : 'smooth' }); e.preventDefault(); }
+  });
+}
+
+// Contact form: fill in the work from "enquire about this work", send without leaving the page.
+const form = document.querySelector('form.enquiry');
+if (form) {
+  const work = new URLSearchParams(location.search).get('work');
+  if (work) {
+    form.subject.value = `Enquiry: ${work}`;
+    form.message.focus();
+  }
+  const status = form.querySelector('.status');
+  const button = form.querySelector('button');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.dataset.ready !== 'true') {
+      status.textContent = 'The form is not connected yet. This is a preview.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect;
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false) throw new Error(out.message || res.statusText);
+      location.href = form.querySelector('[name=redirect]').dataset.thanks;
+    } catch (err) {
+      button.disabled = false;
+      status.textContent = 'Sorry, the message did not send. Please try again in a moment.';
+    }
+  });
+}

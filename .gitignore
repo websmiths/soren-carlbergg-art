@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+.claude/settings.local.json
+
+# Original source material from the client (large). Kept on disk only.
+# public/img holds the web-sized copies, made by `npm run images`.
+/Paintings 2026/
+/Life Drawings/
+/Portraits/
+/book cover/
+/*.rtf

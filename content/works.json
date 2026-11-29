@@ -1,0 +1,1966 @@
+{
+  "works": [
+    {
+      "id": "a-fixed-future",
+      "category": "paintings",
+      "title": "A Fixed Future",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 51,
+        "w": 61
+      },
+      "image": "Paintings 2026/A FIXED FUTURE 2019 mmoc  51x61.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "a-jungle-body",
+      "category": "paintings",
+      "title": "A Jungle Body",
+      "year": "2014",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 101
+      },
+      "image": "Paintings 2026/A JUNGLE BODY 2014 mmoc 91x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "a-mystery-of-our-evolution",
+      "category": "paintings",
+      "title": "A Mystery of Our Evolution",
+      "year": "2024",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 90,
+        "w": 120
+      },
+      "image": "Paintings 2026/A MYSTERY OF OUR EVOLUTION 2024 mmoc 90x120.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "ambassadores-of-awkward-negotiations",
+      "category": "paintings",
+      "title": "Ambassadores of Awkward Negotiations",
+      "year": "2026",
+      "medium": "Mixed media on board",
+      "size": {
+        "h": 91,
+        "w": 120
+      },
+      "image": "Paintings 2026/AMBASSADORES OF AWKWARD NEGOTIATIONS 2026 mmob 91x120.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Book cover says 2022, file name says 2026"
+      ]
+    },
+    {
+      "id": "ancient-paths",
+      "category": "paintings",
+      "title": "Ancient Paths",
+      "year": "2020",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 120,
+        "w": 74
+      },
+      "image": "Paintings 2026/ANCIENT PATHS 2020 mmoc 120x74.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "another-life",
+      "category": "paintings",
+      "title": "Another Life",
+      "year": "2022",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 120,
+        "w": 100
+      },
+      "image": "Paintings 2026/ANOTHER LIFE 2022 mmoc  120x100.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "amazing",
+      "category": "paintings",
+      "title": "Amazing",
+      "year": "2025",
+      "medium": "Acrylic on board",
+      "size": {
+        "h": 60,
+        "w": 90
+      },
+      "image": "Paintings 2026/Amazing 2025  aob  60x90.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "barriers",
+      "category": "paintings",
+      "title": "Barriers",
+      "year": "2023",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 92,
+        "w": 120
+      },
+      "image": "Paintings 2026/BARRIERS 2023 mmoc 92x120.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "beached-venus",
+      "category": "paintings",
+      "title": "Beached Venus",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 81,
+        "w": 101
+      },
+      "image": "Paintings 2026/BEACHED VENUS 2012 mmoc 81x101 .jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "breaking",
+      "category": "paintings",
+      "title": "Breaking",
+      "year": "2020",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Paintings 2026/BREAKING  2020   mmoc 101x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "buttery-baz-barry-evans",
+      "category": "paintings",
+      "title": "Buttery Baz (Barry Evans)",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Paintings 2026/BUTTERY BAZ (BARRY EVANS) 2011 mmoc 101x101.JPG",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "Same painting as in Portraits. Hidden here, shown in Portraits."
+      ],
+      "duplicateOf": "buttery-baz"
+    },
+    {
+      "id": "compacting-different-elements",
+      "category": "paintings",
+      "title": "Compacting Different Elements",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 61
+      },
+      "image": "Paintings 2026/COMPACTING DIFFERENT ELEMENTS 2011 mmoc 91x61.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "could-this-be-love",
+      "category": "paintings",
+      "title": "Could This Be Love",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 95,
+        "w": 60
+      },
+      "image": "Paintings 2026/COULD THIS BE LOVE 2013 mmoc 95x60.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "created-again",
+      "category": "paintings",
+      "title": "Created Again",
+      "year": "2023",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 122,
+        "w": 91
+      },
+      "image": "Paintings 2026/CREATED AGAIN 2023 mmoc 122x91.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "cry-of-pain",
+      "category": "paintings",
+      "title": "Cry of Pain",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 95,
+        "w": 60
+      },
+      "image": "Paintings 2026/CRY OF PAIN 2013 mmoc 95x60.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "dancer-fixing-shoe",
+      "category": "paintings",
+      "title": "Dancer Fixing Shoe",
+      "year": "1987",
+      "medium": "Pastel on paper",
+      "size": {
+        "h": 50,
+        "w": 41
+      },
+      "image": "Paintings 2026/DANCER FIXING SHOE 1987 pastels  50x41.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "dream-of-heart",
+      "category": "paintings",
+      "title": "Dream of Heart",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 102
+      },
+      "image": "Paintings 2026/DREAM OF HEART 2010  mmoc  76x102.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "earth-works",
+      "category": "paintings",
+      "title": "Earth Works",
+      "year": "2015",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 121,
+        "w": 61
+      },
+      "image": "Paintings 2026/EARTH WORKS 2015 mmoc 121x61.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "enlightenment-via-dance",
+      "category": "paintings",
+      "title": "Enlightenment via Dance",
+      "year": "2009",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 121
+      },
+      "image": "Paintings 2026/ENLIGHTENMENT VIA DANCE 2009  mmoc  91x121.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "eureka-hills-after-the-humans",
+      "category": "paintings",
+      "title": "Eureka Hills After the Humans",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Paintings 2026/EUREKA HILLS AFTER THE HUMANS  2010 mmoc  101x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "fragments-of-a-beautiful-existence",
+      "category": "paintings",
+      "title": "Fragments of a Beautiful Existence",
+      "year": "2024",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 61
+      },
+      "image": "Paintings 2026/FRAGMENTS OF A BEAUTIFUL EXISTENCE 2024 mmoc 76x61.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "fuk-a-sheema-frog",
+      "category": "paintings",
+      "title": "Fuk! A Sheema Frog",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 90,
+        "w": 60
+      },
+      "image": "Paintings 2026/FUK! A SHEEMA FROG 2011 mmoc 90x60.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "gravity-wars",
+      "category": "paintings",
+      "title": "Gravity Wars",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 102
+      },
+      "image": "Paintings 2026/GRAVITY WARS 2012  mmoc 91x102.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "green-reaper",
+      "category": "paintings",
+      "title": "Green Reaper",
+      "year": "2012",
+      "medium": "Acrylic on canvas",
+      "size": {
+        "h": 101,
+        "w": 201
+      },
+      "image": "Paintings 2026/GREEN REAPER 2012 101x201 aoc.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "green-your-mind",
+      "category": "paintings",
+      "title": "Green Your Mind",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 102,
+        "w": 90
+      },
+      "image": "Paintings 2026/Green Your Mind 2010  mmoc  102x90.png",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "ideas-in-history",
+      "category": "paintings",
+      "title": "Ideas in History",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 101
+      },
+      "image": "Paintings 2026/IDEAS IN HISTORY 2010  mmoc 76x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "the-book-of-undisclosed-truths",
+      "category": "paintings",
+      "title": "The Book of Undisclosed Truths",
+      "year": "2013",
+      "medium": "",
+      "size": "",
+      "image": "Paintings 2026/IFRONT 7 BACK COVERS, THE BOOK OF UNDISCLOSED TRUTHS 2013jpeg.jpeg",
+      "details": [
+        {
+          "image": "Paintings 2026/(detail) BOOK OF UNDISCLOSED TRUTHS.jpeg"
+        },
+        {
+          "image": "Paintings 2026/BOOK OF UNDISCLOSED TRUTHS (detail).jpeg"
+        }
+      ],
+      "hidden": false,
+      "notes": [
+        "Title taken from file name \"IFRONT 7 BACK COVERS…\". Medium and size not given"
+      ],
+      "caption": "Front & back covers"
+    },
+    {
+      "id": "influenced-from-birth",
+      "category": "paintings",
+      "title": "Influenced from Birth",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 92,
+        "w": 122
+      },
+      "image": "Paintings 2026/INFLUENCED FROM BIRTH 2013 mixed canvas 92x122.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "james-willebrant",
+      "category": "paintings",
+      "title": "James Willebrant",
+      "year": "2012",
+      "medium": "",
+      "size": "",
+      "image": "Paintings 2026/JAMES WILLEBRANT 2012.JPG",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "No size in file name",
+        "Same painting as in Portraits. Hidden here, shown in Portraits."
+      ],
+      "duplicateOf": "jim-willebrant-and-his-surveyors-stick"
+    },
+    {
+      "id": "jungle-body",
+      "category": "paintings",
+      "title": "Jungle Body",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 60,
+        "w": 80
+      },
+      "image": "Paintings 2026/JUNGLE BODY 2012 mmoc 60x80.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "lucky-girl",
+      "category": "paintings",
+      "title": "Lucky Girl",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 75,
+        "w": 101
+      },
+      "image": "Paintings 2026/LUCKY GIRL2013 mmoc 75x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "lying-awake",
+      "category": "paintings",
+      "title": "Lying Awake",
+      "year": "2026",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 76
+      },
+      "image": "Paintings 2026/LYING AWAKE 2026 mixed canvas 76x76.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "master-peace",
+      "category": "paintings",
+      "title": "Master Peace",
+      "year": "2020",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 121,
+        "w": 91
+      },
+      "image": "Paintings 2026/MASTER PEACE 2020  mmoc  121x91.jpeg",
+      "details": [
+        {
+          "image": "Paintings 2026/detail 1 MASTER PEACE.jpeg"
+        },
+        {
+          "image": "Paintings 2026/detail 2 MASTER PEACE.jpeg"
+        }
+      ],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "meeting-place",
+      "category": "paintings",
+      "title": "Meeting Place",
+      "year": "2023",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 102,
+        "w": 75
+      },
+      "image": "Paintings 2026/MEETING PLACE 2023 mmoc 102x75.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "mining-giant",
+      "category": "paintings",
+      "title": "Mining Giant",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 60,
+        "w": 90
+      },
+      "image": "Paintings 2026/MINING GIANT 2011 mmoc 60x90.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "moon-to-simpson",
+      "category": "paintings",
+      "title": "Moon to Simpson",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 61
+      },
+      "image": "Paintings 2026/MOON TO SIMPSON 2013 mmoc 91x61.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "move-6",
+      "category": "paintings",
+      "title": "Move #6",
+      "year": "2018",
+      "medium": "Acrylic on canvas",
+      "size": {
+        "h": 50,
+        "w": 65
+      },
+      "image": "Paintings 2026/MOVE #6 2018 aoc 50x65cm.JPG",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "my-observation-portal",
+      "category": "paintings",
+      "title": "My Observation Portal",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 120,
+        "w": 100
+      },
+      "image": "Paintings 2026/MY OBSERVATION PORTAL 2013 mmoc 120x100.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "myths-and-truths",
+      "category": "paintings",
+      "title": "Myths & Truths",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 74,
+        "w": 88
+      },
+      "image": "Paintings 2026/MYTHS & TRUTHS 2019  mmoc 74x88.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "new-leapfrog",
+      "category": "paintings",
+      "title": "New Leapfrog",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 61,
+        "w": 81
+      },
+      "image": "Paintings 2026/NEW LEAPFROG 2010 mmoc 61x81.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "new-order",
+      "category": "paintings",
+      "title": "New Order",
+      "year": "2022",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 120,
+        "w": 100
+      },
+      "image": "Paintings 2026/NEW OREDER 2022 mixed canvas 120x100.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"NEW OREDER 2022 mixed canvas 120x100\" → \"NEW Order 2022 mixed canvas 120x100\""
+      ]
+    },
+    {
+      "id": "new-safety-helmet-1",
+      "category": "paintings",
+      "title": "New Safety Helmet 1",
+      "year": "2026",
+      "medium": "Mixed media on board",
+      "size": {
+        "h": 101,
+        "w": 72
+      },
+      "image": "Paintings 2026/NEW SAFETY HELMET 1 2026  mmob  101x72.jpeg",
+      "details": [
+        {
+          "image": "Paintings 2026/NEW SAFETY HELMET (detail 1).jpeg"
+        }
+      ],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "nirvana-sunset",
+      "category": "paintings",
+      "title": "Nirvana Sunset",
+      "year": "2020",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 102
+      },
+      "image": "Paintings 2026/NIRVANA SUNSET  2020  mmoc  76x102 .jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "one-life-or-another",
+      "category": "paintings",
+      "title": "One Life or Another",
+      "year": "2024",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 71,
+        "w": 51
+      },
+      "image": "Paintings 2026/ONE LIFE OR ANOTHER 2024 mixed canvas 71x51.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "power-structures",
+      "category": "paintings",
+      "title": "Power Structures",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 61,
+        "w": 51
+      },
+      "image": "Paintings 2026/POWER STRUCTURES 2019 mixed on canvas 61x51.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "private-sea",
+      "category": "paintings",
+      "title": "Private Sea",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 72,
+        "w": 102
+      },
+      "image": "Paintings 2026/PRIVATE SEA 2012  mmoc  72x102.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "protection-and-harmony",
+      "category": "paintings",
+      "title": "Protection and Harmony",
+      "year": "2009",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 45,
+        "w": 45
+      },
+      "image": "Paintings 2026/PROTECTION AND HARMONY 2009 mmoc 45x45.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "protest",
+      "category": "paintings",
+      "title": "Protest",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 121,
+        "w": 91
+      },
+      "image": "Paintings 2026/PROTEST  2013  mmoc 121x91.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "ready-to-jump",
+      "category": "paintings",
+      "title": "Ready to Jump",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 81
+      },
+      "image": "Paintings 2026/READY TO JUMP 2013 mmoc 101x81.JPG",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "realigned",
+      "category": "paintings",
+      "title": "Realigned",
+      "year": "2023",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 120,
+        "w": 90
+      },
+      "image": "Paintings 2026/REALIGNED 2023 mixed canvas 120x90.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-nude",
+      "category": "paintings",
+      "title": "Reclining Nude",
+      "year": "1987",
+      "medium": "Pencil on paper",
+      "size": {
+        "h": 41,
+        "w": 51
+      },
+      "image": "Paintings 2026/RECLING NUDE 1987  pencil  41x51.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"RECLING NUDE 1987 pencil 41x51\" → \"Reclining NUDE 1987 pencil 41x51\""
+      ]
+    },
+    {
+      "id": "refugee",
+      "category": "paintings",
+      "title": "Refugee",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 60,
+        "w": 90
+      },
+      "image": "Paintings 2026/REFUGEE 2011 mmoc 60x90.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "rhumba",
+      "category": "paintings",
+      "title": "Rhumba",
+      "year": "2026",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 45,
+        "w": 45
+      },
+      "image": "Paintings 2026/RHUMBA 2026 mixed canvas 45x45.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "rhumba-too",
+      "category": "paintings",
+      "title": "Rhumba Too",
+      "year": "2026",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 45,
+        "w": 45
+      },
+      "image": "Paintings 2026/RHUMBA TOO2026 mixed canvas 45x45.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "roxanne",
+      "category": "paintings",
+      "title": "Roxanne",
+      "year": "2012",
+      "medium": "Oil on canvas",
+      "size": {
+        "h": 45,
+        "w": 45
+      },
+      "image": "Paintings 2026/ROXANNE 2012 oc 45x45.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "rusty-miller",
+      "category": "paintings",
+      "title": "Rusty Miller",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 150
+      },
+      "image": "Paintings 2026/RUSTY MILLER 2013 mmoc 101x150.JPG",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "Same painting as in Portraits. Hidden here, shown in Portraits."
+      ],
+      "duplicateOf": "waterman"
+    },
+    {
+      "id": "say-what",
+      "category": "paintings",
+      "title": "Say What",
+      "year": "2022",
+      "medium": "Acrylic on canvas",
+      "size": {
+        "h": 53,
+        "w": 63
+      },
+      "image": "Paintings 2026/SAY WHAT 2022 aoc 53x63.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "scattered-value",
+      "category": "paintings",
+      "title": "Scattered Value",
+      "year": "2026",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 61
+      },
+      "image": "Paintings 2026/SCATTERED VALUE 2026 mixec canvas 91x61.jpeg",
+      "details": [
+        {
+          "image": "Paintings 2026/(detail) SCATTERED VALUE 2026.jpeg"
+        }
+      ],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "self-portrait",
+      "category": "paintings",
+      "title": "Self Portrait",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 61,
+        "w": 51
+      },
+      "image": "Paintings 2026/SELF PORTRAIT 2019 mmoc 61x51.jpeg",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "Same painting as in Portraits. Hidden here, shown in Portraits."
+      ],
+      "duplicateOf": "self-portrait-2"
+    },
+    {
+      "id": "smouldering-love",
+      "category": "paintings",
+      "title": "Smouldering Love",
+      "year": "2010",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 61,
+        "w": 81
+      },
+      "image": "Paintings 2026/SMOULDERING LOVE 2010 mmoc 61x81.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "something-in-the-water",
+      "category": "paintings",
+      "title": "Something in the Water",
+      "year": "2015",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 75,
+        "w": 100
+      },
+      "image": "Paintings 2026/SOMETHING IN THE WATER 2015 mmoc 75x100.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "standing-nude",
+      "category": "paintings",
+      "title": "Standing Nude",
+      "year": "1970",
+      "medium": "Conté on paper",
+      "size": {
+        "h": 61,
+        "w": 36
+      },
+      "image": "Paintings 2026/STANDING NUDE 1970  conte' on paper  61x36.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "started-out-so-innocently",
+      "category": "paintings",
+      "title": "Started Out So Innocently",
+      "year": "",
+      "medium": "",
+      "size": "",
+      "image": "Paintings 2026/STARTED OUT SO INNOCENTLY.JPG",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "No year, medium or size in file name"
+      ]
+    },
+    {
+      "id": "storm-over-bexhill",
+      "category": "paintings",
+      "title": "Storm Over Bexhill",
+      "year": "1985",
+      "medium": "Oil on canvas",
+      "size": {
+        "h": 180,
+        "w": 141
+      },
+      "image": "Paintings 2026/STORM OVER BEXHILL 1985 oils canvas 180x141.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Two files: one says 1985, one says 1987. Which is right?"
+      ]
+    },
+    {
+      "id": "storm-over-bexhill-2",
+      "category": "paintings",
+      "title": "Storm Over Bexhill",
+      "year": "1987",
+      "medium": "",
+      "size": "",
+      "image": "Paintings 2026/STORM OVER BEXHILL 1987.jpeg",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "No size in file name",
+        "Same painting as the 1985 file. Hidden."
+      ],
+      "duplicateOf": "storm-over-bexhill"
+    },
+    {
+      "id": "stormy-monday",
+      "category": "paintings",
+      "title": "Stormy Monday",
+      "year": "2026",
+      "medium": "Oil on canvas",
+      "size": {
+        "h": 91,
+        "w": 122
+      },
+      "image": "Paintings 2026/STORMY MONDAY 2026 oils canvas 91x122.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "submersibles-at-work",
+      "category": "paintings",
+      "title": "Submersibles at Work",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 76,
+        "w": 101
+      },
+      "image": "Paintings 2026/SUBMERCIBLES AT WORK 2012mmoc 76x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"SUBMERCIBLES AT WORK 2012mmoc 76x101\" → \"Submersibles AT WORK 2012mmoc 76x101\""
+      ]
+    },
+    {
+      "id": "suppressed",
+      "category": "paintings",
+      "title": "Suppressed",
+      "year": "2009",
+      "medium": "Acrylic on canvas",
+      "size": {
+        "h": 91,
+        "w": 102
+      },
+      "image": "Paintings 2026/SURPRESSED 2009  aoc  91x102.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"SURPRESSED 2009 aoc 91x102\" → \"Suppressed 2009 aoc 91x102\""
+      ]
+    },
+    {
+      "id": "the-crush-of-my-humanity",
+      "category": "paintings",
+      "title": "The Crush of My Humanity",
+      "year": "2015",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 152,
+        "w": 102
+      },
+      "image": "Paintings 2026/THE CRUSH OF MY HUMANITY 2015  mmoc  152x102.jpeg",
+      "details": [
+        {
+          "image": "Paintings 2026/(detail) THE CRUSH OF MY HUMANITY 2.jpeg"
+        },
+        {
+          "image": "Paintings 2026/(detail) THE CRUSH OF MY HUMANITY.jpeg"
+        },
+        {
+          "image": "Paintings 2026/THE CRUSH OF MY HUMANITY (detail 1)jpeg.jpeg"
+        },
+        {
+          "image": "Paintings 2026/THE CRUSH OF MY HUMANITY (detail 2).jpeg"
+        }
+      ],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "the-last-warning-sign",
+      "category": "paintings",
+      "title": "The Last Warning Sign",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Paintings 2026/THE LAST WARNING SIGN 2013 mmoc 101x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "the-lightness",
+      "category": "paintings",
+      "title": "The Lightness",
+      "year": "2025",
+      "medium": "Oil on board",
+      "size": {
+        "h": 103,
+        "w": 72
+      },
+      "image": "Paintings 2026/THE LIGHTNESS 2025  oob  103x72.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "the-other-world",
+      "category": "paintings",
+      "title": "The Other World",
+      "year": "2019",
+      "medium": "Mixed media on board",
+      "size": {
+        "h": 60,
+        "w": 90
+      },
+      "image": "Paintings 2026/THE OTHER WORLD 2019  mmob  60x90.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "the-world-on-its-ear",
+      "category": "paintings",
+      "title": "The World on It's Ear",
+      "year": "2012",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 91,
+        "w": 121
+      },
+      "image": "Paintings 2026/THE WORLD ON IT'S EAR 2012 mixed canvas 91x121.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Keep \"It's\" as written, or change to \"Its\"?"
+      ]
+    },
+    {
+      "id": "the-world-on-its-ear-2",
+      "category": "paintings",
+      "title": "The World on It's Ear",
+      "year": "",
+      "medium": "",
+      "size": "",
+      "image": "Paintings 2026/THE WORLD ON IT'S EAR.jpeg",
+      "details": [],
+      "hidden": true,
+      "notes": [
+        "No year, medium or size in file name",
+        "Same image as the dated file. Hidden."
+      ],
+      "duplicateOf": "the-world-on-its-ear"
+    },
+    {
+      "id": "think-ill-sit-this-one-out",
+      "category": "paintings",
+      "title": "Think I'll Sit This One Out",
+      "year": "2014",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Paintings 2026/THINK I'LL SIT THIS ONE OUT 2014 mmoc 101x101.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "un-amazed",
+      "category": "paintings",
+      "title": "Un-Amazed",
+      "year": "2018",
+      "medium": "Acrylic on canvas",
+      "size": {
+        "h": 60,
+        "w": 45
+      },
+      "image": "Paintings 2026/UN-AMAZED 2018 acrylic canvas 60x45.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "ups-and-downs",
+      "category": "paintings",
+      "title": "Ups and Downs",
+      "year": "2010",
+      "medium": "",
+      "size": {
+        "h": 91,
+        "w": 121
+      },
+      "image": "Paintings 2026/UPS AND DOWNS 2010 91x121.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "vortex-of-consciousness",
+      "category": "paintings",
+      "title": "Vortex of Consciousness",
+      "year": "2018",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 49,
+        "w": 49
+      },
+      "image": "Paintings 2026/VORTEX OF CONSCIOUSNESS 2018 mmoc 49x49  .jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "waw-tawn",
+      "category": "paintings",
+      "title": "Waw Tawn",
+      "year": "2013",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 90,
+        "w": 60
+      },
+      "image": "Paintings 2026/WAW TAWN 2013 mmoc 90x60.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "we-are-not-the-same",
+      "category": "paintings",
+      "title": "We Are Not the Same",
+      "year": "2024",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 71,
+        "w": 51
+      },
+      "image": "Paintings 2026/WE ARE NOT THE SAME 2024 mixed canvas 71x51.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "weight-of-the-world",
+      "category": "paintings",
+      "title": "Weight of the World",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 30,
+        "w": 30
+      },
+      "image": "Paintings 2026/WEIGHT OF THE WORLD 2019 mmoc 30x30.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "where-we-came-from",
+      "category": "paintings",
+      "title": "Where We Came From",
+      "year": "2024",
+      "medium": "Mixed media on board",
+      "size": {
+        "h": 122,
+        "w": 102
+      },
+      "image": "Paintings 2026/WHERE WE CAME FROM 2024  mmob  122x102 .jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "window-of-hope",
+      "category": "paintings",
+      "title": "Window of Hope",
+      "year": "2011",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 102,
+        "w": 102
+      },
+      "image": "Paintings 2026/WINDOW OF HOPE 2011mmoc  102x102.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "yours-mine-ours",
+      "category": "paintings",
+      "title": "Yours Mine Ours",
+      "year": "2023",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 102,
+        "w": 75
+      },
+      "image": "Paintings 2026/YOURS MINE OURS 2023 mmoc 102x75.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "back-of-seated-female",
+      "category": "life-drawings",
+      "title": "Back of seated female",
+      "year": "",
+      "medium": "Conté",
+      "size": "",
+      "image": "Life Drawings/Back of seated female - conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "nude",
+      "category": "life-drawings",
+      "title": "Nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Black conte nude.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Medium guessed from file name \"Black conte nude\""
+      ]
+    },
+    {
+      "id": "couple",
+      "category": "life-drawings",
+      "title": "Couple",
+      "year": "",
+      "medium": "Pastel on paper",
+      "size": "",
+      "image": "Life Drawings/Couple - pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "face-down-reclining-female-nude",
+      "category": "life-drawings",
+      "title": "Face down reclining female nude",
+      "year": "",
+      "medium": "Pastel on paper",
+      "size": "",
+      "image": "Life Drawings/Face down reclining female nude - pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "facing-abstract-couple",
+      "category": "life-drawings",
+      "title": "Facing abstract couple",
+      "year": "",
+      "medium": "Red, black, blue pastels",
+      "size": "",
+      "image": "Life Drawings/Facing abstract couple - red, black, blue pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "facing-couple",
+      "category": "life-drawings",
+      "title": "Facing couple",
+      "year": "",
+      "medium": "Red, blue, black pastels",
+      "size": "",
+      "image": "Life Drawings/Facing couple - red, blue, black pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "female-pencil-portrait",
+      "category": "life-drawings",
+      "title": "Female pencil portrait",
+      "year": "",
+      "medium": "",
+      "size": "",
+      "image": "Life Drawings/Female pencil portarit.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"Female pencil portarit\" → \"Female pencil portrait\""
+      ]
+    },
+    {
+      "id": "female-portrait-profile",
+      "category": "life-drawings",
+      "title": "Female portrait profile",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Female portrait profile - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "female-torso",
+      "category": "life-drawings",
+      "title": "Female torso",
+      "year": "",
+      "medium": "Conté",
+      "size": "",
+      "image": "Life Drawings/Female torso - cont.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"Female torso - cont\" → \"Female torso - conte\""
+      ]
+    },
+    {
+      "id": "front-view-male-nude-on-stool",
+      "category": "life-drawings",
+      "title": "Front view, male nude on stool",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Front view, male nude on stool - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "front-view-seated-female-nude",
+      "category": "life-drawings",
+      "title": "Front view, seated female nude",
+      "year": "",
+      "medium": "Pencil & pastels",
+      "size": "",
+      "image": "Life Drawings/Front view, seated female nude - pencil & pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "head-and-torso-reclining-female",
+      "category": "life-drawings",
+      "title": "Head & Torso, reclining female",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Head & Torso, reclining female - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "nude-seated-on-stool",
+      "category": "life-drawings",
+      "title": "Nude seated on stool",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/INude seated on stool - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"INude seated on stool - black conte\" → \"Nude seated on stool - black conte\""
+      ]
+    },
+    {
+      "id": "male-and-female-reclining-nudes",
+      "category": "life-drawings",
+      "title": "Male & female reclining nudes",
+      "year": "",
+      "medium": "Black & red pastels",
+      "size": "",
+      "image": "Life Drawings/Male & female reclining nudes - black & red pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "male-nude",
+      "category": "life-drawings",
+      "title": "Male nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Male nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "nude-on-couch-back-view",
+      "category": "life-drawings",
+      "title": "Nude on couch, back view",
+      "year": "",
+      "medium": "Black & ochre conté",
+      "size": "",
+      "image": "Life Drawings/Nude on couch, back view, black & ochre conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Medium guessed from file name \"Nude on couch, back view, black & ochre conte\""
+      ]
+    },
+    {
+      "id": "nude-on-stool",
+      "category": "life-drawings",
+      "title": "Nude on stool",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Nude on stool - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "perspective-male-nude",
+      "category": "life-drawings",
+      "title": "Perspective male nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Perspective male nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "perspective-reclining-female-nude",
+      "category": "life-drawings",
+      "title": "Perspective reclining female nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Perspective reclining female nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "perspective-reclining-male-on-brown-mat",
+      "category": "life-drawings",
+      "title": "Perspective reclining male on brown mat",
+      "year": "",
+      "medium": "Black & brown pastels",
+      "size": "",
+      "image": "Life Drawings/Perspective reclining male on brown mat - black and brown pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "rear-view-seated-female-nude",
+      "category": "life-drawings",
+      "title": "Rear view, seated female nude",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Rear view, seated female nude - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclined-male-nude-profile",
+      "category": "life-drawings",
+      "title": "Reclined male nude profile",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Reclined male nude profile - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-female-nude-and-pillow",
+      "category": "life-drawings",
+      "title": "Reclining female nude & pillow",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Reclining female nude & pillow - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-female-nude",
+      "category": "life-drawings",
+      "title": "Reclining female nude",
+      "year": "",
+      "medium": "Red, black, purple pastels",
+      "size": "",
+      "image": "Life Drawings/Reclining female nude - red, black, purple pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-female-nude-perspective",
+      "category": "life-drawings",
+      "title": "Reclining female nude perspective",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Reclining female nude perspective - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-male-nude",
+      "category": "life-drawings",
+      "title": "Reclining male nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Reclining male nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-male-nude-2",
+      "category": "life-drawings",
+      "title": "Reclining male nude",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Reclining male nude - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-nude-2",
+      "category": "life-drawings",
+      "title": "Reclining nude",
+      "year": "",
+      "medium": "Red, purple, blue pastels",
+      "size": "",
+      "image": "Life Drawings/Reclining nude - red, purple, blue pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-ballet-dancer",
+      "category": "life-drawings",
+      "title": "Seated ballet dancer",
+      "year": "",
+      "medium": "Pastel on paper",
+      "size": "",
+      "image": "Life Drawings/Seated ballet dancer - pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-female-nude",
+      "category": "life-drawings",
+      "title": "Seated female nude",
+      "year": "",
+      "medium": "Black & blue pastels",
+      "size": "",
+      "image": "Life Drawings/Seated female nude - black & blue pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-female-nude-2",
+      "category": "life-drawings",
+      "title": "Seated female nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Seated female nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-female-nude-3",
+      "category": "life-drawings",
+      "title": "Seated female nude",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Seated female nude - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-male-nude-on-stool",
+      "category": "life-drawings",
+      "title": "Seated male nude on stool",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Seated male nude on stool - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude",
+      "category": "life-drawings",
+      "title": "Seated nude",
+      "year": "",
+      "medium": "Blue & black pastels",
+      "size": "",
+      "image": "Life Drawings/Seated nude - Blue & Black pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude-2",
+      "category": "life-drawings",
+      "title": "Seated nude",
+      "year": "",
+      "medium": "Black & ochre conté",
+      "size": "",
+      "image": "Life Drawings/Seated nude - black & ochre conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude-3",
+      "category": "life-drawings",
+      "title": "Seated nude",
+      "year": "",
+      "medium": "Black conté",
+      "size": "",
+      "image": "Life Drawings/Seated nude - black conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude-4",
+      "category": "life-drawings",
+      "title": "Seated nude",
+      "year": "",
+      "medium": "Red & blue pastels",
+      "size": "",
+      "image": "Life Drawings/Seated nude - red & blue pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude-on-stool",
+      "category": "life-drawings",
+      "title": "Seated nude on stool",
+      "year": "",
+      "medium": "Black & ochre conté",
+      "size": "",
+      "image": "Life Drawings/Seated nude on stool - black & ochre conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "seated-nude-on-stool-2",
+      "category": "life-drawings",
+      "title": "Seated nude on stool",
+      "year": "",
+      "medium": "Pencil on paper",
+      "size": "",
+      "image": "Life Drawings/Seated nude on stool - pencil.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "standing-male-and-female",
+      "category": "life-drawings",
+      "title": "Standing male & female",
+      "year": "",
+      "medium": "Pastel on paper",
+      "size": "",
+      "image": "Life Drawings/Standing male & female - pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "stooped-nude",
+      "category": "life-drawings",
+      "title": "Stooped nude",
+      "year": "",
+      "medium": "Black & red pastels",
+      "size": "",
+      "image": "Life Drawings/Stooped nude - black & red pastels.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "reclining-nude-3",
+      "category": "life-drawings",
+      "title": "Reclining nude",
+      "year": "",
+      "medium": "Black & ochre conté",
+      "size": "",
+      "image": "Life Drawings/reclining nude - black & ochre conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "resting-female-nude",
+      "category": "life-drawings",
+      "title": "Resting female nude",
+      "year": "",
+      "medium": "Conté",
+      "size": "",
+      "image": "Life Drawings/resting femal nude - conte.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Spelling fixed from file name: \"resting femal nude - conte\" → \"resting female nude - conte\""
+      ]
+    },
+    {
+      "id": "buttery-baz",
+      "category": "portraits",
+      "title": "Buttery Baz",
+      "sitter": "Barry Evans",
+      "year": "2014",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 101
+      },
+      "image": "Portraits/Buttery Baz (Barry Evans) 2014.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Year differs: Paintings file says 2011, Portraits file says 2014"
+      ]
+    },
+    {
+      "id": "dan-frogan-aura",
+      "category": "portraits",
+      "title": "Dan Frogan Aura",
+      "sitter": "Graham Mackie",
+      "year": "",
+      "medium": "",
+      "size": "",
+      "image": "Portraits/Dan Frogan Aura (Graham Mackie).JPG",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "in-any-given-day",
+      "category": "portraits",
+      "title": "In Any Given Day",
+      "sitter": "Marika Bryant",
+      "year": "2010",
+      "medium": "",
+      "size": "",
+      "image": "Portraits/IN ANY GIVEN DAY - MARIKA BRYANT 2010.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "jim-willebrant-and-his-surveyors-stick",
+      "category": "portraits",
+      "title": "Jim Willebrant & His Surveyors Stick",
+      "year": "2016",
+      "medium": "",
+      "size": "",
+      "image": "Portraits/Jim Willebrant & His Surveyors Stick 2016.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Year differs: Paintings file says 2012, Portraits file says 2016"
+      ]
+    },
+    {
+      "id": "self-portrait-2",
+      "category": "portraits",
+      "title": "Self Portrait",
+      "year": "2019",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 61,
+        "w": 51
+      },
+      "image": "Portraits/Self Portrait  2019.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "sound-advice",
+      "category": "portraits",
+      "title": "Sound Advice",
+      "sitter": "Mark Opitz",
+      "year": "2020",
+      "medium": "",
+      "size": "",
+      "image": "Portraits/Sound Advice - Mark Opitz 2020.jpeg",
+      "details": [],
+      "hidden": false,
+      "notes": []
+    },
+    {
+      "id": "waterman",
+      "category": "portraits",
+      "title": "Waterman",
+      "sitter": "Rusty Miller",
+      "year": "2015",
+      "medium": "Mixed media on canvas",
+      "size": {
+        "h": 101,
+        "w": 150
+      },
+      "image": "Portraits/Waterman - Rusty Miller 2015.jpg",
+      "details": [],
+      "hidden": false,
+      "notes": [
+        "Year differs: Paintings file says 2013, Portraits file says 2015"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "image": "Paintings 2026/Soren & painting.JPG",
+      "caption": "Soren & painting"
+    },
+    {
+      "image": "Paintings 2026/Soren with 'GOLDIGGER' 2013.JPG",
+      "caption": "Soren with ‘Goldigger’ 2013"
+    }
+  ]
+}

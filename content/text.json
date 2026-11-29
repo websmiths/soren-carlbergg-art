@@ -1,0 +1,211 @@
+{
+  "site": {
+    "name": "Soren Carlbergg",
+    "domain": "sorencarlberggarts.com",
+    "studio": "Rosebank, Northern Rivers, New South Wales",
+    "description": "The art of Soren Carlbergg: paintings, life drawings and portraits. Studio in Rosebank, Northern Rivers, NSW."
+  },
+  "contact": {
+    "intro": "For enquiries about works, commissions and studio visits, please write to Soren here.",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": ""
+  },
+  "home": {
+    "cover": "ambassadores-of-awkward-negotiations",
+    "epigraph": "We live in a multi dimensional world, but most dimensions we are unable to access because of our limited senses – however, we do have imagination."
+  },
+  "statement": {
+    "title": "Artist Statement",
+    "year": "2026",
+    "paragraphs": [
+      "Within my abstract work, I explore what lies beyond our immediate senses, what we cannot see, hear, or physically understand. We live in a multi-dimensional world, our perception is limited. Imagination allows us to access and interpret these unseen dimensions.",
+      "My work focuses on translating these ideas into visual form. Using line, colour, and movement, composed on a two-dimensional surface, I create a sense of depth that invites the viewer to look beyond the canvas. These elements interact, sometimes connecting, sometimes remaining independent, suggesting parallel dimensions that may intersect, often without obvious cause and effect. The paintings do not prescribe meaning; instead they offer space for the viewer to form their own interpretations and narratives.",
+      "My process is organic, the materials and the canvas guide the development of each work, shaping the final outcome as much as intention does."
+    ],
+    "quote": [
+      "Looking beyond the world we know, see, smell, feel and hear – to ‘grab’ an understanding of something that we were not programmed to recognise – we live in a multi dimensional world, but most dimensions we are unable to access because of our limited senses – however, we do have imagination.",
+      "My interest is in interpreting dimensions other than the ones we ‘know’ – making available to the viewer an understandable arrangement of ideas that have been transformed into a personal experience.",
+      "With the use of simple artistic tools (line, form, colour and movement) onto a two dimensional plane, one can create a depth that is infinite, that one can look ‘into’. Where all these ‘dimensions’, positive and negative, are working together and apart simultaneously, relating to themselves, to each other, and where their paths or ‘dimensions’ may cross, occasionally with consequence but often without – oblivious to their own ‘cause and effect’, existing somehow and giving an opportunity for the viewer to create their own narrative."
+    ]
+  },
+  "cv": {
+    "title": "Curriculum Vitae",
+    "facts": [
+      [
+        "Born",
+        "7 December 1949"
+      ],
+      [
+        "Primary",
+        "Gordon West Public School, Sydney, 1955–1961"
+      ],
+      [
+        "Secondary",
+        "Normanhurst Boys High School, Sydney, 1962–1966. Level 1 Art. Attended art classes throughout Years 10 & 11 at Willoughby Art Workshop"
+      ],
+      [
+        "Tertiary",
+        "National Art School, Meadowbank & East Sydney Technical Colleges, 1967–1970. Fine Arts Diploma – Painting (completed 3 years). Selected for exhibition ‘Travelling Art Scholarship’, Art Gallery of NSW, 1969"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "Exhibitions & prizes",
+        "rows": [
+          [
+            "2025–2026",
+            [
+              "Heart Gallery, Mullumbimby",
+              "March 2026: one man show ‘Paintings From This Century’, retrospective at the Serpentine Gallery, Lismore"
+            ]
+          ],
+          [
+            "2022–2024",
+            [
+              "Local joint exhibitions – PAN art group"
+            ]
+          ],
+          [
+            "2020–2021",
+            [
+              "No exhibiting due to Covid-19, except a two-day pop-up exhibition with other local artists at Federal (February 2021)"
+            ]
+          ],
+          [
+            "2016–2019",
+            [
+              "No exhibiting whilst undergoing cancer treatment"
+            ]
+          ],
+          [
+            "2015",
+            [
+              "‘3 of a Kind’ with James Willebrandt and Graham Mackie, The Channon Gallery"
+            ]
+          ],
+          [
+            "2013",
+            [
+              "One man show, The Channon Gallery",
+              "‘Art on the Move’, Moeller Pavilion, Bangalow Showground (market day, 4th Sunday of every month)"
+            ]
+          ],
+          [
+            "2012",
+            [
+              "‘Art on the Move’, Moeller Pavilion, Bangalow Showground",
+              "Finalist – Northern Rivers Portrait Prize, Lismore Regional Gallery",
+              "‘Fire in the Belly’, Lismore (March to June)"
+            ]
+          ],
+          [
+            "2011",
+            [
+              "‘Art on the Move’, Moeller Pavilion, Bangalow Showground",
+              "Finalist – Northern Rivers Portrait Prize, Lismore Regional Gallery",
+              "Finalist – Border Art Prize, Gold Coast City Council Gallery",
+              "Finalist – ‘Heartfelt’ Art Prize, Ballina Regional Gallery",
+              "Armidale Art Gallery, 18 November – 16 December"
+            ]
+          ],
+          [
+            "2010",
+            [
+              "Sweet Pea, Lismore (March to May)",
+              "‘Art on the Move’, Moeller Pavilion, Bangalow Showground",
+              "Finalist – ‘Heartfelt’ Art Prize, Ballina Regional Gallery",
+              "Finalist – Caldera Art Prize, Murwillumbah Civic Centre",
+              "Joint exhibition with Mike King-Prime & Marika Bryant, NEXT Gallery, Lismore",
+              "Finalist – Border Art Prize, Tweed River Art Gallery"
+            ]
+          ],
+          [
+            "2009",
+            [
+              "‘Art on the Move’, Moeller Pavilion, Bangalow Showground",
+              "Finalist – FEHVA Portrait Prize, Bangalow",
+              "Joint exhibition – Luv a Coffee, Lismore"
+            ]
+          ],
+          [
+            "1970–1971",
+            [
+              "First one man show, BOT Gallery, Gladesville",
+              "‘Black & White Show’, BOT Gallery, Gladesville – black and white paintings shown with black and white photographs by Doug Holloley"
+            ]
+          ]
+        ]
+      },
+      {
+        "heading": "Commissions",
+        "rows": [
+          [
+            "1970–1971",
+            [
+              "Peddle Thorp & Walker (Architects, Sydney): six paintings for the executive suite, ACT Electricity head offices, Canberra",
+              "Department of Public Works NSW: five paintings for the head offices of the Lands Department, Sydney"
+            ]
+          ]
+        ]
+      },
+      {
+        "heading": "Working life",
+        "rows": [
+          [
+            "1994–2007",
+            [
+              "Manager & owner – Miller Metal Imaging, Byron Bay. Photo-anodised aluminium signs. From 2006, production of new artworks (paintings, crayons and anodised aluminium)"
+            ]
+          ],
+          [
+            "1992–1994",
+            [
+              "Freelance graphic artist, home studio"
+            ]
+          ],
+          [
+            "1989–1992",
+            [
+              "President – Colorcorp, Texas, USA"
+            ]
+          ],
+          [
+            "1988–1989",
+            [
+              "Production Manager – Significs, Alstonville. Signs and screen printing, anodised aluminium"
+            ]
+          ],
+          [
+            "1984–1988",
+            [
+              "Freelance graphic artist, home studio",
+              "Ran Adult Education screen printing course",
+              "Art Director – East Magazine",
+              "Produced a series of paintings and sketches based on ‘Dance’"
+            ]
+          ],
+          [
+            "1982–1984",
+            [
+              "Graphic Artist – Department of Agriculture, Wollongbar"
+            ]
+          ],
+          [
+            "1974–1981",
+            [
+              "Moved from Sydney to the Byron Bay area. Pursued agricultural interests (banana farming initially, and other tropical fruits)"
+            ]
+          ],
+          [
+            "1971–1974",
+            [
+              "1971 – travelled to Europe",
+              "1972–1974 – Designer, G.A. Miller Metal Industries"
+            ]
+          ]
+        ]
+      }
+    ],
+    "closing": "Soren is a long time resident of the Northern Rivers and works from his studio in Rosebank, NSW."
+  }
+}
