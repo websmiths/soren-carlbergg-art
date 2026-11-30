@@ -26,13 +26,12 @@ A few small things from a design and proofreading review. Nothing here is urgent
 3. **Self Portrait** – keep as two words, or "Self-Portrait" with a hyphen?
 4. **Head & Torso, reclining female** – the other drawing titles use small letters after the first word. Change to "Head & torso, reclining female"?
 5. **Female pencil portrait** – the file name gives no medium. Is it pencil on paper?
-6. **Life drawing IX (Female torso)** – the photo shows the frame and the wall around it. Is there a flat photo of the drawing itself? If not, we can crop it.
-7. **Artist statement** – some punctuation suggestions. Only if you like them; they are your words.
+6. **Artist statement** – some punctuation suggestions. Only if you like them; they are your words.
    - "We live in a multi-dimensional world, our perception is limited." → "…world; our perception is limited."
    - "The paintings do not prescribe meaning; instead they offer space…" → "…instead, they offer space…"
    - "My process is organic, the materials and the canvas guide…" → "My process is organic: the materials and the canvas guide…"
    - The older statement writes "multi dimensional" and "two dimensional"; the 2026 one hyphenates them. Hyphenate both?
-8. **CV** – small consistency suggestions:
+7. **CV** – small consistency suggestions:
    - "long time resident" → "long-time resident"
    - "One man show" / "one man show" → "Solo show" (or "One-man show") everywhere
    - Job titles: some are capitalised ("Graphic Artist", "Production Manager"), some not ("Freelance graphic artist"). Make them all the same?

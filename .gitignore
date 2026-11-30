@@ -10,3 +10,6 @@ dist/
 /Portraits/
 /book cover/
 /*.rtf
+
+# Local design mock-ups (not part of the site)
+mockups/

@@ -154,8 +154,35 @@ if (work) {
   });
 
   const data = JSON.parse(work.querySelector('.views-data').textContent);
+
+  // Magnifier (mouse only): a square lens with the full-resolution picture.
+  const lens = fig.querySelector('.loupe');
+  let view = data[Object.keys(data)[0]];
+  const fullUrl = (v) => v.srcset.split(', ').at(-1).split(' ')[0];
+  if (lens && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let loaded = false;
+    fig.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = pic.getBoundingClientRect(), f = fig.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const inside = x >= 0 && y >= 0 && x <= r.width && y <= r.height && !e.target.closest('.hot');
+      fig.classList.toggle('loupe-on', inside);
+      if (!inside) return;
+      if (!loaded) { lens.style.backgroundImage = `url(${fullUrl(view)})`; loaded = true; }
+      const z = Math.min(3.5, Math.max(2, view.w / r.width)); // up to the picture's own detail, never blurrier
+      const half = lens.offsetWidth / 2;
+      lens.style.left = `${r.left - f.left + x - half}px`;
+      lens.style.top = `${r.top - f.top + y - half}px`;
+      lens.style.backgroundSize = `${r.width * z}px ${r.height * z}px`;
+      lens.style.backgroundPosition = `${half - x * z}px ${half - y * z}px`;
+    });
+    fig.addEventListener('pointerleave', () => fig.classList.remove('loupe-on'));
+    work.addEventListener('detailchange', () => { loaded = false; });
+  }
   work.querySelectorAll('.details button').forEach((btn) => btn.addEventListener('click', () => {
     const v = data[btn.dataset.src];
+    view = v;
+    work.dispatchEvent(new Event('detailchange'));
     pic.srcset = v.srcset; pic.width = v.w; pic.height = v.h; pic.alt = v.alt;
     pic.style.setProperty('--ar', v.ar); pic.style.background = v.color;
     pic.sizes = `min(92vw, calc((100vh - 300px) * ${v.ar}))`;
@@ -179,6 +206,22 @@ if (wall) {
     wall.scrollLeft += e.deltaY;
     e.preventDefault();
   }, { passive: false });
+  // "12 / 72": which painting is nearest the middle of the row.
+  const count = document.querySelector('.wall-count .n');
+  const hung = [...wall.querySelectorAll('.hung')];
+  if (count && hung.length) {
+    let tick = false;
+    const upd = () => {
+      tick = false;
+      const mid = wall.getBoundingClientRect().left + wall.clientWidth / 2;
+      let best = 0, d = Infinity;
+      hung.forEach((h, i) => { const r = h.getBoundingClientRect(); const dd = Math.abs(r.left + r.width / 2 - mid); if (dd < d) { d = dd; best = i; } });
+      count.textContent = String(best + 1);
+    };
+    wall.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('load', upd);
+    upd();
+  }
   wall.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (d) { wall.scrollBy({ left: d * innerWidth * 0.5, behavior: reduce ? 'auto' : 'smooth' }); e.preventDefault(); }

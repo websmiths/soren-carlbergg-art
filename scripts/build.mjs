@@ -79,8 +79,8 @@ const CODE_OF = Object.fromEntries(CODES.map(([c, m]) => [m, c]));
 const mediumHtml = (m) => (CODE_OF[m] ? `<abbr title="${esc(lower(m))}">${CODE_OF[m]}</abbr>` : esc(lower(m)));
 const metaLine = (w) => [w.sitter && esc(w.sitter), w.caption && esc(w.caption), w.medium && mediumHtml(w.medium), esc(sizeText(w.size))].filter(Boolean).join(' · ');
 const usesCodes = (list) => list.some((w) => CODE_OF[w.medium]);
-const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4.3" /><circle cx="8" cy="4.8" r="1" fill="currentColor" stroke="none" /></svg>`;
-const keyButton = `<button class="key-toggle" type="button" popovertarget="media-key" aria-label="Key to medium codes">${keyIcon}<span>key</span></button>`;
+// The key is a plain word, like the view switch; the docked rail keeps the small "i" icon.
+const keyButton = `<button class="key-toggle" type="button" popovertarget="media-key" aria-label="Key to medium codes">key</button>`;
 const mediaKey = () => `
 <aside id="media-key" class="key-panel" popover aria-label="Key to medium codes">
   <h2>key</h2>
@@ -172,7 +172,7 @@ function galleryHead(cat, view, extra = '') {
   return `<header class="gallery-head" data-gallery="${cat.id}">
   <h1>${cat.title.toLowerCase()}</h1>
   <p class="count">${byCat[cat.id].length} plates${extra}</p>
-  ${viewSwitch(cat, view)}${key}
+  <div class="tools">${viewSwitch(cat, view)}${key ? `<span class="sep" aria-hidden="true">·</span>${key}` : ''}</div>
 </header>
 ${viewRail(cat, view, withKey)}`;
 }
@@ -203,12 +203,15 @@ function wallView(cat) {
   const list = byCat[cat.id].filter((w) => w.size && w.size.h);
   const missing = byCat[cat.id].length - list.length;
   return galleryHead(cat, 'wall', ` · shown to scale`) + `
+<div class="wall-wrap">
+<p class="wall-count" aria-hidden="true"><span class="n">1</span> / ${list.length}</p>
 <div class="wall" tabindex="0" role="region" aria-label="Paintings hung to scale">
   <div class="scalebar" aria-hidden="true"><span>1 m</span></div>
   ${list.map((w) => `<figure class="hung" id="${w.id}" style="--h:${w.size.h};--w:${w.size.w}">
     <a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `(max-width: 700px), (max-aspect-ratio: 3/4) calc(${w.size.w} * 0.438vw), calc(${w.size.w} * (100vh - 330px) / 180)` })}</a>
     <figcaption><i>${titleHtml(w)}</i>&ensp;${w.year}<br><span class="m">${sizeText(w.size)}</span></figcaption>
   </figure>`).join('')}
+</div>
 </div>
 ${missing ? `<p class="note">${missing} work${missing > 1 ? 's have' : ' has'} no recorded size and ${missing > 1 ? 'are' : 'is'} not shown here.</p>` : ''}`;
 }
@@ -253,6 +256,7 @@ function workPage(w) {
   <div class="piece">
   <figure class="plate solo">
     ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - ${all.length > 1 ? 380 : 300}px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main', thumbBg: true })}
+    <div class="loupe" aria-hidden="true"></div>
     ${prev ? `<a class="hot hot-prev" href="${workUrl(prev)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M10.5 2.5L5 8l5.5 5.5" /></svg></span></a>` : ''}
     ${next ? `<a class="hot hot-next" href="${workUrl(next)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M5.5 2.5L11 8l-5.5 5.5" /></svg></span></a>` : ''}
   </figure>
@@ -260,7 +264,7 @@ function workPage(w) {
     ${scaleGlyph(w)}
     <div>
       <h1><i>${titleHtml(w)}</i>${w.year ? `<span class="yr">&ensp;${w.year}</span>` : ''}</h1>
-      ${metaLine(w) ? `<p class="m">${metaLine(w)}${CODE_OF[w.medium] ? ` ${keyButton}` : ''}</p>` : ''}
+      ${metaLine(w) ? `<p class="m">${metaLine(w)}${CODE_OF[w.medium] ? ` · ${keyButton}` : ''}</p>` : ''}
       <p class="plate-no">Plate ${w.plate} of ${list.length} · <a class="up-link back" href="${url(`${w.category}/`)}#${w.id}">${w.cat.title.toLowerCase()}</a></p>
       <p class="enquire"><a href="${url('contact/')}?work=${encodeURIComponent(`‘${w.title}’${w.year ? ` ${w.year}` : ''}`)}">enquire about this work</a></p>
     </div>
