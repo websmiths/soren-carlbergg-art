@@ -55,6 +55,13 @@ const typing = (e) => /input|textarea|select/i.test(e.target.tagName) || e.metaK
 const galleryHead = document.querySelector('.gallery-head[data-gallery]');
 if (galleryHead) sessionStorage.setItem(`gallery:${galleryHead.dataset.gallery}`, location.pathname);
 
+// When the view switch scrolls above the screen, dock the same controls on the right edge.
+if (galleryHead && document.querySelector('.view-rail') && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => {
+    document.body.classList.toggle('rail-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }, { rootMargin: '-64px 0px 0px 0px' }).observe(galleryHead);
+}
+
 // Single work: ←/→ for previous/next, Esc or "close" back to the gallery, swipe on touch, detail switching.
 const work = document.querySelector('.work');
 if (work) {

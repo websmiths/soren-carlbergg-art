@@ -130,13 +130,34 @@ function viewSwitch(cat, current) {
     return v === current ? `<span aria-current="true">${VIEW_NAMES[v]}</span>` : `<a href="${href}">${VIEW_NAMES[v]}</a>`;
   }).join('<span class="sep" aria-hidden="true"> · </span>')}</p>`;
 }
+// Docked controls: when the view switch scrolls away, the same choices sit as icons on the right edge.
+const VIEW_ICONS = {
+  book: '<rect x="3.5" y="3.5" width="11" height="11" />',
+  sheet: '<rect x="2.5" y="2.5" width="5.5" height="5.5" /><rect x="10" y="2.5" width="5.5" height="5.5" /><rect x="2.5" y="10" width="5.5" height="5.5" /><rect x="10" y="10" width="5.5" height="5.5" />',
+  wall: '<rect x="1.5" y="7.5" width="4" height="4" /><rect x="7" y="4.5" width="4.5" height="9" /><rect x="13" y="6.5" width="3.5" height="5" /><path d="M1 16h16" />',
+  key: '<circle cx="9" cy="9" r="6.5" /><path d="M9 8.2v4.3" /><circle cx="9" cy="5.8" r="1" fill="currentColor" stroke="none" />',
+};
+const railIcon = (k) => `<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">${VIEW_ICONS[k]}</svg>`;
+function viewRail(cat, current, withKey) {
+  const views = cat.views.length > 1 ? cat.views.map((v, i) => {
+    const href = url(`${cat.id}/${i === 0 ? '' : v + '/'}`);
+    const inner = `${railIcon(v)}<span class="rail-label">${VIEW_NAMES[v]}</span>`;
+    return v === current ? `<span class="rail-item" aria-current="true">${inner}</span>` : `<a class="rail-item" href="${href}">${inner}</a>`;
+  }).join('') : '';
+  const key = withKey ? `<button class="rail-item" type="button" popovertarget="media-key" aria-label="Key to medium codes">${railIcon('key')}<span class="rail-label">key</span></button>` : '';
+  if (!views && !key) return '';
+  return `<nav class="view-rail" aria-label="View (docked)">${views}${key}</nav>`;
+}
+
 function galleryHead(cat, view, extra = '') {
-  const key = usesCodes(byCat[cat.id]) && view !== 'sheet' ? keyButton : '';
+  const withKey = usesCodes(byCat[cat.id]) && view !== 'sheet';
+  const key = withKey ? keyButton : '';
   return `<header class="gallery-head" data-gallery="${cat.id}">
   <h1>${cat.title.toLowerCase()}</h1>
   <p class="count">${byCat[cat.id].length} plates${extra}</p>
   ${viewSwitch(cat, view)}${key}
-</header>`;
+</header>
+${viewRail(cat, view, withKey)}`;
 }
 
 function bookView(cat) {

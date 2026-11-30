@@ -360,3 +360,39 @@ html:active-view-transition-type(plate)::view-transition-new(root) { animation: 
 .hot:hover span { opacity: 1; }
 .hot:hover { text-decoration: none; }
 @media (hover: none) { .hot { cursor: default; } .hot span { display: none; } }
+
+/* ---------- docked view rail ----------
+   Appears on the right edge once the view switch has scrolled out of sight; slides back out when it returns. */
+.view-rail {
+  position: fixed; right: 0; top: 50%; z-index: 15;
+  display: flex; flex-direction: column;
+  background: rgb(22 21 20 / 0.86); border: 1px solid var(--line); border-right: 0;
+  transform: translate(100%, -50%); opacity: 0; visibility: hidden;
+  transition: transform 380ms cubic-bezier(.2, .7, .2, 1), opacity 300ms ease, visibility 0s linear 380ms;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .view-rail { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+.rail-on .view-rail { transform: translate(0, -50%); opacity: 1; visibility: visible; transition-delay: 0s; }
+.rail-item {
+  all: unset; box-sizing: border-box; position: relative; cursor: pointer;
+  display: grid; place-items: center; width: 44px; height: 44px; color: var(--mute);
+  transition: color var(--fade), background-color var(--fade);
+}
+.rail-item + .rail-item { border-top: 1px solid var(--line); }
+.rail-item svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.rail-item:hover { color: var(--fg); background: rgb(242 239 233 / 0.05); }
+.rail-item[aria-current] { color: var(--fg); cursor: default; }
+.rail-item[aria-current]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--fg); }
+.rail-item:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+.rail-label {
+  position: absolute; right: calc(100% + 10px); top: 50%; white-space: nowrap;
+  font-size: 0.8125rem; color: var(--fg); background: rgb(22 21 20 / 0.86); padding: 4px 9px;
+  opacity: 0; transform: translate(6px, -50%); pointer-events: none;
+  transition: opacity var(--fade), transform var(--fade);
+}
+.rail-item:hover .rail-label, .rail-item:focus-visible .rail-label { opacity: 1; transform: translate(0, -50%); }
+@media (hover: none) { .rail-label { display: none; } }
+@media (max-width: 700px) { .rail-item { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .view-rail, .rail-on .view-rail { transition: none; } }
+@media print { .view-rail { display: none; } }
