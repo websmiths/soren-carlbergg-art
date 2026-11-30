@@ -15,7 +15,6 @@
 12. Both statements are now on the home page, under the painting.
 13. The contact form is fine. His phone number is on the Contact page too.
 14. Order is good: paintings and portraits newest first. Life drawings have no years, so they stay alphabetical.
+7. **Started Out So Innocently** and **The Book of Undisclosed Truths** stay as they are, without year, medium or size.
 
-## Still open
-
-7. No year, medium or size yet: **Started Out So Innocently**, **The Book of Undisclosed Truths** (2013, front & back covers).
+All questions are answered.
