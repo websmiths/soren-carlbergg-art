@@ -257,7 +257,7 @@ function workPage(w) {
   <div class="piece">
   <figure class="plate solo">
     ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - ${all.length > 1 ? 380 : 300}px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main', thumbBg: true })}
-    <div class="loupe" aria-hidden="true"></div>
+    <button class="expand" type="button" aria-label="View full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 6.5v-4h4M9.5 2.5h4v4M13.5 9.5v4h-4M6.5 13.5h-4v-4" /></svg></button>
     ${prev ? `<a class="hot hot-prev" href="${workUrl(prev)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M10.5 2.5L5 8l5.5 5.5" /></svg></span></a>` : ''}
     ${next ? `<a class="hot hot-next" href="${workUrl(next)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M5.5 2.5L11 8l-5.5 5.5" /></svg></span></a>` : ''}
   </figure>
@@ -277,13 +277,31 @@ function workPage(w) {
     ${next ? `<a rel="next" href="${workUrl(next)}"><i>${titleHtml(next)}</i> <span aria-hidden="true">→</span></a>` : '<span></span>'}
   </nav>
   <script type="application/json" class="views-data">${JSON.stringify(data)}</script>
-</article>`;
+</article>
+${viewer(w, prev, next)}`;
   const ogImg = IMGS[w.image] ? url(`img/${IMGS[w.image].slug}.jpg`) : '';
   // Same title twice in a category (e.g. four "Seated nude" drawings): add the plate number so each page is unique.
   const twin = list.filter((x) => x.title === w.title).length > 1;
   const pageTitle = `${w.title}${w.year ? `, ${w.year}` : ''}${twin ? ` (plate ${w.plate})` : ''} – ${w.cat.title}`;
   const desc = `${w.cat.title === 'Portraits' ? 'Portrait' : w.cat.title === 'Life Drawings' ? 'Life drawing' : 'Painting'} by ${T.site.name}: ${altText(w)}.`;
   return page({ title: pageTitle, desc, body, active: `${w.category}/`, cls: 'is-work', og: ogImg, key: Boolean(CODE_OF[w.medium]), path: `${w.category}/${w.id}/`, type: 'article' });
+}
+
+// Full-screen view of a work: the picture as large as the screen allows, on black.
+// Click or Esc closes it; ←/→, the side zones or a swipe step to the next work and stay full screen.
+// The small script opens it straight away when you arrive that way, before the page is first drawn.
+function viewer(w, prev, next) {
+  const m = IMGS[w.image];
+  if (!m) return '';
+  const a = (m.width / m.height).toFixed(4);
+  const side = (x, dir) => x ? `<button class="hot hot-${dir}" type="button" data-href="${workUrl(x)}" aria-label="${dir === 'prev' ? 'Previous' : 'Next'}: ${esc(x.title)}"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="${dir === 'prev' ? 'M10.5 2.5L5 8l5.5 5.5' : 'M5.5 2.5L11 8l-5.5 5.5'}" /></svg></span></button>` : '';
+  return `<dialog class="viewer" aria-label="${esc(w.title)}, full screen" autofocus>
+  <img class="art" src="${url(`img/${m.slug}-${m.sizes.at(-1)}.webp`)}" srcset="${m.sizes.map((x) => `${url(`img/${m.slug}-${x}.webp`)} ${x}w`).join(', ')}" sizes="min(100vw, ${a} * 100vh)" width="${m.width}" height="${m.height}" alt="${esc(altText(w))}" loading="lazy" decoding="async" style="--ar:${a};background-image:url(${url(`img/${m.slug}-${m.sizes[0]}.webp`)})">
+  ${side(prev, 'prev')}${side(next, 'next')}
+  <button class="close v-close" type="button"><span>close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" /></svg></button>
+  <p class="v-cap"><i>${titleHtml(w)}</i>${w.year ? `&ensp;${w.year}` : ''}</p>
+</dialog>
+<script>try{if(sessionStorage.getItem('viewer')){sessionStorage.removeItem('viewer');document.currentScript.previousElementSibling.showModal()}}catch(e){}</script>`;
 }
 
 // ---------- text pages ----------

@@ -445,19 +445,53 @@ html:active-view-transition-type(plate)::view-transition-new(root) { animation: 
 @media (prefers-reduced-motion: reduce) { .view-rail, .rail-on .view-rail, .rail-label { transition: none; } }
 @media print { .view-rail { display: none; } }
 
-/* ---------- magnifier on painting pages (mouse only) ----------
-   A square lens shows the full-resolution picture under the pointer. The thin strips at the left and right
-   edges stay the previous/next zones, so the lens hides there. */
-.loupe {
-  position: absolute; left: 0; top: 0; z-index: 2; width: 220px; height: 220px; pointer-events: none;
-  outline: 1px solid var(--fg); box-shadow: 0 0 0 1px #000; background: var(--bg) no-repeat;
-  opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms;
-}
-.solo.loupe-on .loupe { opacity: 1; visibility: visible; transition-delay: 0s; }
+/* ---------- full-screen view ----------
+   A button in the corner of the picture (or a click on it) opens the work on black, as large as the screen allows.
+   The picture grows out of its place on the page and shrinks back on close. */
 @media (hover: hover) and (pointer: fine) { .work .solo img.main { cursor: zoom-in; } }
-@media (hover: none), (pointer: coarse) { .loupe { display: none; } }
-@media (prefers-reduced-motion: reduce) { .loupe { transition: none; } }
-@media print { .loupe { display: none; } }
+.expand {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer;
+  color: var(--fg); background: rgb(22 21 20 / 0.6); border: 0; border-radius: 0;
+  opacity: 0; transition: opacity var(--fade), background-color var(--fade);
+}
+.expand svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.solo:hover .expand, .expand:focus-visible { opacity: 1; }
+.expand:hover { background: rgb(22 21 20 / 0.85); }
+.expand:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media (hover: none) { .expand { opacity: 0.85; } }
+
+.viewer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #0c0b0b; color: var(--fg); overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: #0c0b0b; }
+.viewer:focus { outline: none; }
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer .art {
+  --pad: clamp(8px, 3vmin, 32px);
+  width: min(100vw - 2 * var(--pad), (100dvh - 2 * var(--pad) - 44px) * var(--ar)); height: auto; aspect-ratio: var(--ar);
+  max-width: none; background: center / 100% 100% no-repeat; cursor: zoom-out;
+  transition: transform 250ms ease, opacity 250ms ease;
+}
+.viewer.dragging .art { transition: none; }
+.viewer .hot { width: 12%; border: 0; padding: 0; background: none; color: var(--fg); font: inherit; z-index: 1; }
+.viewer .v-close { position: absolute; top: 10px; right: 14px; z-index: 2; background: none; border: 0; font: inherit; cursor: pointer; }
+.viewer .v-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 16px 14px;
+  font-size: 0.8125rem; color: var(--dim); text-align: center; pointer-events: none;
+}
+/* The picture morphs; everything else dissolves; the top bar stays out of it. */
+html.vt-viewer .masthead, html:has(.viewer[open]) .masthead { view-transition-name: none; }
+html.vt-viewer::view-transition-old(root) { animation: none; }
+html.vt-viewer::view-transition-new(root) { animation: 320ms ease both vt-fade-in; }
+html.vt-viewer::view-transition-group(art) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.2, .75, .15, 1); z-index: 3; }
+html.vt-viewer::view-transition-old(art), html.vt-viewer::view-transition-new(art) { animation: none; height: 100%; object-fit: contain; }
+html.vt-viewer::view-transition-old(art) { display: none; }
+@media (prefers-reduced-motion: reduce) { .viewer .art { transition: none; } }
+@media print { .expand, .viewer { display: none; } }
 
 /* ---------- back to top ----------
    A quiet square on the right edge, like the docked rail. Appears once you are well down a page. */

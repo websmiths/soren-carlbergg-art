@@ -123,85 +123,118 @@ if (work) {
     work.querySelectorAll('a.up-link').forEach((a) => { a.href = up; });
   }
 
-  // Swipe left/right on the picture (touch and pen only; mouse uses the side zones).
-  // Not while the page is pinch-zoomed: then a sideways drag means "look across the painting".
   const fig = work.querySelector('.solo');
   const pic = fig.querySelector('img.main');
+  const viewer = document.querySelector('dialog.viewer');
+  const art = viewer?.querySelector('.art');
+  const viewerOpen = () => Boolean(viewer?.open);
+  // Stepping to another work from the full-screen view: the next page opens it again before it is drawn.
+  const goFull = (href) => { store.set('viewer', '1'); go(href); };
+
+  // Swipe left/right (touch and pen only; mouse uses the side zones).
+  // Not while the page is pinch-zoomed: then a sideways drag means "look across the painting".
   const zoomed = () => (window.visualViewport ? visualViewport.scale > 1.01 : false);
   const syncZoom = () => fig.classList.toggle('zoomed', zoomed());
   window.visualViewport?.addEventListener('resize', syncZoom);
-  let start = null, swiped = false;
-  const reset = () => { pic.style.transform = ''; pic.style.opacity = ''; fig.classList.remove('dragging'); };
-  fig.addEventListener('pointerdown', (e) => {
-    swiped = false;
-    if (e.pointerType === 'mouse' || !e.isPrimary || zoomed()) return;
-    start = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, horizontal: null };
-  });
-  fig.addEventListener('pointermove', (e) => {
-    if (!start || e.pointerId !== start.id) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    if (start.horizontal === null && Math.hypot(dx, dy) > 10) start.horizontal = Math.abs(dx) > Math.abs(dy);
-    if (!start.horizontal) return;
-    start.dx = dx;
-    fig.classList.add('dragging');
-    pic.style.transform = `translateX(${dx * 0.6}px)`;
-    pic.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 600));
-  });
-  fig.addEventListener('pointerup', (e) => {
-    if (!start || e.pointerId !== start.id) return;
-    const { dx, horizontal } = start;
-    start = null;
-    const target = dx < 0 ? work.dataset.next : work.dataset.prev;
-    if (horizontal && Math.abs(dx) > 60 && target) {
-      swiped = true;
-      fig.classList.remove('dragging');
-      go(target);
-      return;
-    }
-    reset();
-  });
-  // A cancelled gesture (pinch taking over, system back-swipe) never navigates.
-  fig.addEventListener('pointercancel', () => { start = null; reset(); });
-  // a swipe that started on a side zone must not also count as a tap on it
-  fig.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
-  addEventListener('pageshow', () => { start = null; swiped = false; reset(); syncZoom(); });
+  const swipe = (area, img, step) => {
+    let start = null, swiped = false;
+    const reset = () => { img.style.transform = ''; img.style.opacity = ''; area.classList.remove('dragging'); };
+    area.addEventListener('pointerdown', (e) => {
+      swiped = false;
+      if (e.pointerType === 'mouse' || !e.isPrimary || zoomed()) return;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, horizontal: null };
+    });
+    area.addEventListener('pointermove', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (start.horizontal === null && Math.hypot(dx, dy) > 10) start.horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!start.horizontal) return;
+      start.dx = dx;
+      area.classList.add('dragging');
+      img.style.transform = `translateX(${dx * 0.6}px)`;
+      img.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 600));
+    });
+    area.addEventListener('pointerup', (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const { dx, horizontal } = start;
+      start = null;
+      const target = dx < 0 ? work.dataset.next : work.dataset.prev;
+      if (horizontal && Math.abs(dx) > 60 && target) {
+        swiped = true;
+        area.classList.remove('dragging');
+        step(target);
+        return;
+      }
+      reset();
+    });
+    // A cancelled gesture (pinch taking over, system back-swipe) never navigates.
+    area.addEventListener('pointercancel', () => { start = null; reset(); });
+    // a swipe must not also count as a tap (on a side zone, or on the picture)
+    area.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+    addEventListener('pageshow', () => { start = null; swiped = false; reset(); });
+  };
+  swipe(fig, pic, go);
+  addEventListener('pageshow', syncZoom);
 
   addEventListener('keydown', (e) => {
     if (typing(e) || e.defaultPrevented || popoverOpen()) return;
     const href = { ArrowLeft: work.dataset.prev, ArrowRight: work.dataset.next, Escape: work.dataset.up }[e.key];
+    if (viewerOpen()) { if (href && e.key !== 'Escape') goFull(href); return; } // Esc there closes the view
     if (href) go(href);
   });
 
   const data = JSON.parse(work.querySelector('.views-data').textContent);
-
-  // Magnifier (mouse only): a square lens with the full-resolution picture.
-  const lens = fig.querySelector('.loupe');
   let view = data[Object.keys(data)[0]];
-  const fullUrl = (v) => v.srcset.split(', ').at(-1).split(' ')[0];
-  if (lens && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let loaded = false;
-    fig.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = pic.getBoundingClientRect(), f = fig.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      const inside = x >= 0 && y >= 0 && x <= r.width && y <= r.height && !e.target.closest('.hot');
-      fig.classList.toggle('loupe-on', inside);
-      if (!inside) return;
-      if (!loaded) { lens.style.backgroundImage = `url(${fullUrl(view)})`; loaded = true; }
-      const z = Math.min(3.5, Math.max(2, view.w / r.width)); // up to the picture's own detail, never blurrier
-      const half = lens.offsetWidth / 2;
-      lens.style.left = `${r.left - f.left + x - half}px`;
-      lens.style.top = `${r.top - f.top + y - half}px`;
-      lens.style.backgroundSize = `${r.width * z}px ${r.height * z}px`;
-      lens.style.backgroundPosition = `${half - x * z}px ${half - y * z}px`;
-    });
-    fig.addEventListener('pointerleave', () => fig.classList.remove('loupe-on'));
-    work.addEventListener('detailchange', () => { loaded = false; });
+
+  // Full-screen view. The picture grows out of its place on the page (a view transition) and shrinks back.
+  if (viewer && art && 'showModal' in viewer) {
+    const root = document.documentElement;
+    const morph = (change, from, to) => {
+      if (reduce || !document.startViewTransition) { change(); return; }
+      root.classList.add('vt-viewer');
+      from.style.viewTransitionName = 'art';
+      const vt = document.startViewTransition(() => { from.style.viewTransitionName = ''; change(); to.style.viewTransitionName = 'art'; });
+      const done = () => { root.classList.remove('vt-viewer'); to.style.viewTransitionName = ''; from.style.viewTransitionName = ''; };
+      vt.finished.then(done, done);
+      vt.ready.catch(() => {});
+    };
+    const fill = () => {
+      const v = view;
+      if (art.dataset.src !== v.srcset) {
+        art.dataset.src = v.srcset;
+        art.srcset = v.srcset; art.width = v.w; art.height = v.h; art.alt = v.alt;
+        art.sizes = `min(100vw, ${v.ar} * 100vh)`;
+        art.style.setProperty('--ar', v.ar);
+      }
+      // until the large file arrives, show the one already on screen
+      if (!art.complete || !art.naturalWidth || art.dataset.src !== art.dataset.shown) art.style.backgroundImage = `url(${pic.currentSrc || pic.src})`;
+      art.dataset.shown = art.dataset.src;
+      art.loading = 'eager';
+    };
+    const open = async () => {
+      if (viewer.open) return;
+      fill();
+      // give the large file a moment, so the picture grows sharp; never wait long
+      await Promise.race([art.decode().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+      morph(() => viewer.showModal(), pic, art);
+    };
+    const close = () => {
+      if (!viewer.open) return;
+      morph(() => viewer.close(), art, pic);
+    };
+    pic.addEventListener('click', open);
+    fig.querySelector('.expand')?.addEventListener('click', open);
+    viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    viewer.querySelector('.v-close').addEventListener('click', close);
+    viewer.querySelectorAll('.hot').forEach((b) => b.addEventListener('click', () => goFull(b.dataset.href)));
+    viewer.addEventListener('click', (e) => { if (!e.target.closest('button')) close(); });
+    swipe(viewer, art, goFull);
+    art.dataset.src = view.srcset; // the markup already holds the main picture
   }
+
   work.querySelectorAll('.details button').forEach((btn) => btn.addEventListener('click', () => {
     const v = data[btn.dataset.src];
     view = v;
-    work.dispatchEvent(new Event('detailchange'));
     pic.srcset = v.srcset; pic.width = v.w; pic.height = v.h; pic.alt = v.alt;
     pic.style.setProperty('--ar', v.ar); pic.style.background = v.color;
     pic.sizes = `min(92vw, calc((100vh - 300px) * ${v.ar}))`;
