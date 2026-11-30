@@ -309,8 +309,11 @@ abbr[title] { text-decoration: none; letter-spacing: 0.04em; cursor: help; }
 ::view-transition-group(masthead) { z-index: 2; }
 ::view-transition-old(root) { animation: 260ms ease-in both vt-fade-out; }
 ::view-transition-new(root) { animation: 420ms 90ms cubic-bezier(.2, .7, .2, 1) both vt-fade-in; }
-::view-transition-group(plate) { animation-duration: 560ms; animation-timing-function: cubic-bezier(.22, .8, .24, 1); z-index: 1; }
-::view-transition-old(plate), ::view-transition-new(plate) { animation-duration: 560ms; height: 100%; object-fit: contain; }
+::view-transition-group(plate) { animation-duration: 720ms; animation-timing-function: cubic-bezier(.2, .75, .15, 1); z-index: 1; }
+::view-transition-old(plate), ::view-transition-new(plate) { animation-duration: 720ms; height: 100%; object-fit: contain; }
+/* When a plate travels, the page around it clears first and the new page settles in after it lands. */
+html:active-view-transition-type(plate)::view-transition-old(root) { animation: 200ms ease-in both vt-fade-out; }
+html:active-view-transition-type(plate)::view-transition-new(root) { animation: 380ms 520ms ease-out both vt-fade-in; }
 @keyframes vt-fade-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {

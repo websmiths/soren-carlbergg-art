@@ -21,9 +21,10 @@
     }
     return null;
   };
-  const name = (el, vt) => {
+  const name = (el, vt, side) => {
     if (!el) return;
     el.style.viewTransitionName = 'plate';
+    vt.types?.add('plate'); // lets the CSS hold the rest of the page back while the plate moves
     const clear = () => { el.style.viewTransitionName = ''; };
     vt.finished.then(clear, clear);
     vt.ready.catch(() => {});
@@ -37,9 +38,9 @@
     if (!to) return;
     const w = work();
     if (w) {
-      if (!neighbours(w).includes(to) && to !== location.pathname) name(w.querySelector('img.main'), e.viewTransition);
+      if (!neighbours(w).includes(to) && to !== location.pathname) name(w.querySelector('img.main'), e.viewTransition, 'old');
     } else {
-      name(plateLinkingTo(to), e.viewTransition);
+      name(plateLinkingTo(to), e.viewTransition, 'old');
     }
   });
 
@@ -50,9 +51,9 @@
     if (!e.viewTransition || !from || from === location.pathname) return;
     const w = work();
     if (w) {
-      if (!neighbours(w).includes(from)) name(w.querySelector('img.main'), e.viewTransition);
+      if (!neighbours(w).includes(from)) name(w.querySelector('img.main'), e.viewTransition, 'new');
     } else {
-      name(plateLinkingTo(from), e.viewTransition);
+      name(plateLinkingTo(from), e.viewTransition, 'new');
     }
   });
 })();
