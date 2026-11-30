@@ -1,22 +1,43 @@
 // Small touches only. The site works without this file.
 document.documentElement.classList.add('js');
 
-// Sticky bar: tighten once the page has scrolled; on phones, step aside going down, return going up.
+// Storage can be blocked (privacy settings); never let that stop the rest of this file.
+const store = {
+  get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } },
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const narrow = matchMedia('(max-width: 700px)');
+const go = (href) => { window.__vtTo = href; location.href = href; }; // tells transitions.js where we are heading
+const popoverOpen = () => { try { return Boolean(document.querySelector(':popover-open')); } catch { return false; } };
+const typing = (e) => /input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey;
+
+// Smooth scrolling for in-page links, switched on only after load so the jump to a #plate on arrival is instant.
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 0));
+
+// Top bar. It is fixed, with a spacer the height of the full bar, so tightening it never moves the page
+// (that movement is what made it flicker at the switch point). It tightens after 64px and only relaxes again
+// near the top (16px), so it can't flutter in between. On phones it steps aside going down, returns going up.
 const bar = document.querySelector('.masthead');
 if (bar) {
+  const root = document.documentElement;
+  const measure = () => { if (!document.body.classList.contains('scrolled')) root.style.setProperty('--mh', `${bar.offsetHeight}px`); };
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(bar);
+  measure();
   let lastY = scrollY, ticking = false;
-  const narrow = matchMedia('(max-width: 700px)');
   const update = () => {
     const y = scrollY;
-    document.body.classList.toggle('scrolled', y > 40);
+    const body = document.body;
+    if (y > 64) body.classList.add('scrolled');
+    else if (y < 16) body.classList.remove('scrolled');
     const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
-    if (narrow.matches && y > 160 && goingDown) bar.classList.add('away');
-    if (!narrow.matches || goingUp || y <= 160) bar.classList.remove('away');
+    if (narrow.matches && y > 160 && goingDown) body.classList.add('bar-away');
+    if (!narrow.matches || goingUp || y <= 160) body.classList.remove('bar-away');
     if (goingDown || goingUp) lastY = y;
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  bar.addEventListener('focusin', () => bar.classList.remove('away'));
+  bar.addEventListener('focusin', () => document.body.classList.remove('bar-away'));
   update();
 }
 
@@ -24,14 +45,13 @@ if (bar) {
 const statement = document.querySelector('#statement');
 const statementLink = document.querySelector('.masthead a[href$="#statement"]');
 if (statement && statementLink && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) statementLink.setAttribute('aria-current', 'location');
+  new IntersectionObserver((entries) => {
+    if (entries.at(-1).isIntersecting) statementLink.setAttribute('aria-current', 'location');
     else statementLink.removeAttribute('aria-current');
   }, { rootMargin: '-40% 0px -50% 0px' }).observe(statement);
 }
 
 // Fade each plate in once, when it has loaded and is on screen.
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -43,21 +63,31 @@ if (!reduce && 'IntersectionObserver' in window) {
     }
   }, { rootMargin: '0px 0px -5% 0px' });
   document.querySelectorAll('.leaf img, .sheet img, .hung img, .cover img, .solo img').forEach((img) => {
-    if (img.getAttribute('fetchpriority') === 'high') return; // first plate on the page: show at once
+    if (img.getAttribute('fetchpriority') === 'high' || img.classList.contains('in')) return; // first plate / already shown
     img.classList.add('fade');
     io.observe(img);
   });
 }
 
-const typing = (e) => /input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey;
+// Key panel: move focus into it when it opens, and close it if focus leaves it.
+const keyPanel = document.querySelector('#media-key');
+if (keyPanel && 'showPopover' in keyPanel) {
+  keyPanel.addEventListener('toggle', (e) => {
+    if (e.newState === 'open') keyPanel.querySelector('.key-close')?.focus();
+  });
+  keyPanel.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !keyPanel.contains(e.relatedTarget)) keyPanel.hidePopover();
+  });
+}
 
 // Galleries remember which view you used, so "close" on a work page goes back to it.
 const galleryHead = document.querySelector('.gallery-head[data-gallery]');
-if (galleryHead) sessionStorage.setItem(`gallery:${galleryHead.dataset.gallery}`, location.pathname);
+if (galleryHead) store.set(`gallery:${galleryHead.dataset.gallery}`, location.pathname);
 
-// When the view switch scrolls above the screen, dock the same controls on the right edge.
+// When the view switch scrolls above the screen, dock the same controls on the edge of the window.
 if (galleryHead && document.querySelector('.view-rail') && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => {
+  new IntersectionObserver((entries) => {
+    const e = entries.at(-1);
     document.body.classList.toggle('rail-on', !e.isIntersecting && e.boundingClientRect.top < 0);
   }, { rootMargin: '-64px 0px 0px 0px' }).observe(galleryHead);
 }
@@ -65,7 +95,9 @@ if (galleryHead && document.querySelector('.view-rail') && 'IntersectionObserver
 // Single work: ←/→ for previous/next, Esc or "close" back to the gallery, swipe on touch, detail switching.
 const work = document.querySelector('.work');
 if (work) {
-  const lastView = sessionStorage.getItem(`gallery:${work.dataset.cat}`);
+  let lastView = store.get(`gallery:${work.dataset.cat}`);
+  // The "to scale" wall only hangs works with a recorded size.
+  if (lastView && /\/wall\/$/.test(lastView) && work.dataset.sized !== 'true') lastView = null;
   if (lastView) {
     const up = `${lastView}#${work.dataset.id}`;
     work.dataset.up = up;
@@ -73,15 +105,21 @@ if (work) {
   }
 
   // Swipe left/right on the picture (touch and pen only; mouse uses the side zones).
+  // Not while the page is pinch-zoomed: then a sideways drag means "look across the painting".
   const fig = work.querySelector('.solo');
   const pic = fig.querySelector('img.main');
+  const zoomed = () => (window.visualViewport ? visualViewport.scale > 1.01 : false);
+  const syncZoom = () => fig.classList.toggle('zoomed', zoomed());
+  window.visualViewport?.addEventListener('resize', syncZoom);
   let start = null, swiped = false;
+  const reset = () => { pic.style.transform = ''; pic.style.opacity = ''; fig.classList.remove('dragging'); };
   fig.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' || !e.isPrimary) return;
-    start = { x: e.clientX, y: e.clientY, dx: 0, horizontal: null };
+    swiped = false;
+    if (e.pointerType === 'mouse' || !e.isPrimary || zoomed()) return;
+    start = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, horizontal: null };
   });
   fig.addEventListener('pointermove', (e) => {
-    if (!start || !e.isPrimary) return;
+    if (!start || e.pointerId !== start.id) return;
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     if (start.horizontal === null && Math.hypot(dx, dy) > 10) start.horizontal = Math.abs(dx) > Math.abs(dy);
     if (!start.horizontal) return;
@@ -90,63 +128,56 @@ if (work) {
     pic.style.transform = `translateX(${dx * 0.6}px)`;
     pic.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 600));
   });
-  const end = () => {
-    if (!start) return;
+  fig.addEventListener('pointerup', (e) => {
+    if (!start || e.pointerId !== start.id) return;
     const { dx, horizontal } = start;
     start = null;
-    fig.classList.remove('dragging');
     const target = dx < 0 ? work.dataset.next : work.dataset.prev;
     if (horizontal && Math.abs(dx) > 60 && target) {
       swiped = true;
-      location.href = target;
+      fig.classList.remove('dragging');
+      go(target);
       return;
     }
-    pic.style.transform = '';
-    pic.style.opacity = '';
-  };
-  fig.addEventListener('pointerup', end);
-  fig.addEventListener('pointercancel', end);
+    reset();
+  });
+  // A cancelled gesture (pinch taking over, system back-swipe) never navigates.
+  fig.addEventListener('pointercancel', () => { start = null; reset(); });
   // a swipe that started on a side zone must not also count as a tap on it
   fig.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
-  addEventListener('pageshow', () => { pic.style.transform = ''; pic.style.opacity = ''; });
+  addEventListener('pageshow', () => { start = null; swiped = false; reset(); syncZoom(); });
 
   addEventListener('keydown', (e) => {
-    if (typing(e)) return;
-    const go = { ArrowLeft: work.dataset.prev, ArrowRight: work.dataset.next, Escape: work.dataset.up }[e.key];
-    if (go) location.href = go;
+    if (typing(e) || e.defaultPrevented || popoverOpen()) return;
+    const href = { ArrowLeft: work.dataset.prev, ArrowRight: work.dataset.next, Escape: work.dataset.up }[e.key];
+    if (href) go(href);
   });
+
   const data = JSON.parse(work.querySelector('.views-data').textContent);
-  const main = work.querySelector('img.main');
   work.querySelectorAll('.details button').forEach((btn) => btn.addEventListener('click', () => {
     const v = data[btn.dataset.src];
-    main.srcset = v.srcset; main.width = v.w; main.height = v.h;
-    main.style.setProperty('--ar', v.ar); main.style.background = v.color;
-    main.sizes = `min(92vw, calc((100vh - 264px) * ${v.ar}))`;
+    pic.srcset = v.srcset; pic.width = v.w; pic.height = v.h; pic.alt = v.alt;
+    pic.style.setProperty('--ar', v.ar); pic.style.background = v.color;
+    pic.sizes = `min(92vw, calc((100vh - 300px) * ${v.ar}))`;
     work.querySelectorAll('.details button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    // On a phone the picture may be above the screen: bring it into view so the change is seen.
+    if (pic.getBoundingClientRect().bottom < 80) pic.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }));
 }
 
-// Book: j/k or ↓/↑ step from plate to plate.
-const leaves = [...document.querySelectorAll('.leaf')];
-if (leaves.length) {
-  addEventListener('keydown', (e) => {
-    if (typing(e)) return;
-    const dir = { j: 1, k: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (!dir) return;
-    const mid = innerHeight / 2;
-    let i = leaves.findIndex((l) => l.getBoundingClientRect().bottom > mid);
-    i = Math.max(0, Math.min(leaves.length - 1, i + dir));
-    e.preventDefault();
-    leaves[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  });
-}
-
-// Wall: let a normal mouse wheel scroll the row sideways.
+// Wall: a normal mouse wheel scrolls the row sideways, until the row reaches an end; then the page scrolls on.
+// Pinch (ctrl + wheel) is left to the browser.
 const wall = document.querySelector('.wall');
 if (wall) {
   wall.addEventListener('wheel', (e) => {
-    if (getComputedStyle(wall).flexDirection === 'column') return;
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { wall.scrollLeft += e.deltaY; e.preventDefault(); }
+    if (e.ctrlKey || getComputedStyle(wall).flexDirection === 'column') return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = wall.scrollWidth - wall.clientWidth;
+    const atStart = wall.scrollLeft <= 0 && e.deltaY < 0;
+    const atEnd = wall.scrollLeft >= max - 1 && e.deltaY > 0;
+    if (atStart || atEnd) return;
+    wall.scrollLeft += e.deltaY;
+    e.preventDefault();
   }, { passive: false });
   wall.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -157,20 +188,23 @@ if (wall) {
 // Contact form: fill in the work from "enquire about this work", send without leaving the page.
 const form = document.querySelector('form.enquiry');
 if (form) {
-  const work = new URLSearchParams(location.search).get('work');
-  if (work) {
-    form.subject.value = `Enquiry: ${work}`;
-    form.message.focus();
-  }
+  const enquiry = new URLSearchParams(location.search).get('work');
+  if (enquiry) form.subject.value = `Enquiry: ${enquiry}`;
   const status = form.querySelector('.status');
   const button = form.querySelector('button');
+  let sending = false;
+  const ready = () => { sending = false; button.removeAttribute('aria-disabled'); };
+  // Coming back with the Back button after sending: start fresh.
+  addEventListener('pageshow', (e) => { if (e.persisted) { ready(); status.textContent = ''; form.reset(); } });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     if (form.dataset.ready !== 'true') {
       status.textContent = 'The form is not connected yet. This is a preview.';
       return;
     }
-    button.disabled = true;
+    sending = true;
+    button.setAttribute('aria-disabled', 'true'); // keeps focus on the button, unlike "disabled"
     status.textContent = 'Sending…';
     try {
       const data = Object.fromEntries(new FormData(form));
@@ -182,10 +216,11 @@ if (form) {
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success === false) throw new Error(out.message || res.statusText);
-      location.href = form.querySelector('[name=redirect]').dataset.thanks;
+      go(form.querySelector('[name=redirect]').dataset.thanks);
     } catch (err) {
-      button.disabled = false;
+      ready();
       status.textContent = 'Sorry, the message did not send. Please try again in a moment.';
+      button.focus();
     }
   });
 }

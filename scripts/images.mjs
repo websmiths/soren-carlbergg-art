@@ -21,9 +21,10 @@ export const imageSlug = (rel) =>
   rel.replace(/\.[^.]+$/, '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9/]+/g, '-').replace(/-?\/-?/g, '/').replace(/^-|-$/g, '');
 
+// Hidden works and photos are not published, so no web copies are made for them.
 const all = [
-  ...works.flatMap((w) => [w.image, ...(w.details || []).map((d) => d.image)]),
-  ...(photos || []).map((p) => p.image),
+  ...works.filter((w) => !w.hidden).flatMap((w) => [w.image, ...(w.details || []).map((d) => d.image)]),
+  ...(photos || []).filter((p) => !p.hidden).map((p) => p.image),
 ];
 
 if (colorsOnly) {

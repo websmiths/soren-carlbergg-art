@@ -117,17 +117,6 @@
     ],
     "color": "rgb(106,105,112)"
   },
-  "Paintings 2026/BUTTERY BAZ (BARRY EVANS) 2011 mmoc 101x101.JPG": {
-    "slug": "paintings-2026/buttery-baz-barry-evans-2011-mmoc-101x101",
-    "width": 1417,
-    "height": 1403,
-    "sizes": [
-      480,
-      960,
-      1417
-    ],
-    "color": "rgb(152,159,131)"
-  },
   "Paintings 2026/COMPACTING DIFFERENT ELEMENTS 2011 mmoc 91x61.jpeg": {
     "slug": "paintings-2026/compacting-different-elements-2011-mmoc-91x61",
     "width": 1167,
@@ -173,16 +162,6 @@
       1149
     ],
     "color": "rgb(164,169,181)"
-  },
-  "Paintings 2026/DANCER FIXING SHOE 1987 pastels  50x41.jpeg": {
-    "slug": "paintings-2026/dancer-fixing-shoe-1987-pastels-50x41",
-    "width": 932,
-    "height": 1181,
-    "sizes": [
-      480,
-      932
-    ],
-    "color": "rgb(189,181,173)"
   },
   "Paintings 2026/DREAM OF HEART 2010  mmoc  76x102.jpeg": {
     "slug": "paintings-2026/dream-of-heart-2010-mmoc-76x102",
@@ -347,18 +326,6 @@
       2400
     ],
     "color": "rgb(184,180,172)"
-  },
-  "Paintings 2026/JAMES WILLEBRANT 2012.JPG": {
-    "slug": "paintings-2026/james-willebrant-2012",
-    "width": 1772,
-    "height": 932,
-    "sizes": [
-      480,
-      960,
-      1600,
-      1772
-    ],
-    "color": "rgb(110,116,123)"
   },
   "Paintings 2026/JUNGLE BODY 2012 mmoc 60x80.jpeg": {
     "slug": "paintings-2026/jungle-body-2012-mmoc-60x80",
@@ -644,18 +611,6 @@
     ],
     "color": "rgb(209,207,205)"
   },
-  "Paintings 2026/RECLING NUDE 1987  pencil  41x51.jpeg": {
-    "slug": "paintings-2026/recling-nude-1987-pencil-41x51",
-    "width": 2126,
-    "height": 1668,
-    "sizes": [
-      480,
-      960,
-      1600,
-      2126
-    ],
-    "color": "rgb(191,191,180)"
-  },
   "Paintings 2026/REFUGEE 2011 mmoc 60x90.jpeg": {
     "slug": "paintings-2026/refugee-2011-mmoc-60x90",
     "width": 2362,
@@ -691,30 +646,6 @@
       1772
     ],
     "color": "rgb(168,156,146)"
-  },
-  "Paintings 2026/ROXANNE 2012 oc 45x45.jpeg": {
-    "slug": "paintings-2026/roxanne-2012-oc-45x45",
-    "width": 1772,
-    "height": 1765,
-    "sizes": [
-      480,
-      960,
-      1600,
-      1772
-    ],
-    "color": "rgb(75,91,122)"
-  },
-  "Paintings 2026/RUSTY MILLER 2013 mmoc 101x150.JPG": {
-    "slug": "paintings-2026/rusty-miller-2013-mmoc-101x150",
-    "width": 2953,
-    "height": 2216,
-    "sizes": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "color": "rgb(132,142,166)"
   },
   "Paintings 2026/SAY WHAT 2022 aoc 53x63.jpeg": {
     "slug": "paintings-2026/say-what-2022-aoc-53x63",
@@ -752,18 +683,6 @@
     ],
     "color": "rgb(141,129,121)"
   },
-  "Paintings 2026/SELF PORTRAIT 2019 mmoc 61x51.jpeg": {
-    "slug": "paintings-2026/self-portrait-2019-mmoc-61x51",
-    "width": 1772,
-    "height": 2102,
-    "sizes": [
-      480,
-      960,
-      1600,
-      1772
-    ],
-    "color": "rgb(119,138,163)"
-  },
   "Paintings 2026/SMOULDERING LOVE 2010 mmoc 61x81.jpeg": {
     "slug": "paintings-2026/smouldering-love-2010-mmoc-61x81",
     "width": 1772,
@@ -788,17 +707,6 @@
     ],
     "color": "rgb(161,169,146)"
   },
-  "Paintings 2026/STANDING NUDE 1970  conte' on paper  61x36.jpeg": {
-    "slug": "paintings-2026/standing-nude-1970-conte-on-paper-61x36",
-    "width": 1278,
-    "height": 1772,
-    "sizes": [
-      480,
-      960,
-      1278
-    ],
-    "color": "rgb(188,182,163)"
-  },
   "Paintings 2026/STARTED OUT SO INNOCENTLY.JPG": {
     "slug": "paintings-2026/started-out-so-innocently",
     "width": 1757,
@@ -820,18 +728,6 @@
       960,
       1600,
       2282
-    ],
-    "color": "rgb(99,87,61)"
-  },
-  "Paintings 2026/STORM OVER BEXHILL 1987.jpeg": {
-    "slug": "paintings-2026/storm-over-bexhill-1987",
-    "width": 2691,
-    "height": 3483,
-    "sizes": [
-      480,
-      960,
-      1600,
-      2400
     ],
     "color": "rgb(99,87,61)"
   },
@@ -978,18 +874,6 @@
       2400
     ],
     "color": "rgb(154,160,138)"
-  },
-  "Paintings 2026/THE WORLD ON IT'S EAR.jpeg": {
-    "slug": "paintings-2026/the-world-on-its-ear",
-    "width": 3334,
-    "height": 2502,
-    "sizes": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "color": "rgb(156,160,138)"
   },
   "Paintings 2026/THINK I'LL SIT THIS ONE OUT 2014 mmoc 101x101.jpeg": {
     "slug": "paintings-2026/think-ill-sit-this-one-out-2014-mmoc-101x101",
@@ -1717,17 +1601,5 @@
       1772
     ],
     "color": "rgb(104,112,134)"
-  },
-  "Paintings 2026/Soren with 'GOLDIGGER' 2013.JPG": {
-    "slug": "paintings-2026/soren-with-goldigger-2013",
-    "width": 1772,
-    "height": 1329,
-    "sizes": [
-      480,
-      960,
-      1600,
-      1772
-    ],
-    "color": "rgb(138,127,128)"
   }
 }

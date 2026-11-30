@@ -13,6 +13,7 @@ Style: every work is a plate on black, set in Optima, like the printed book.
 | Preview at http://localhost:4321 | `npm run dev` | |
 
 The original art folders (`Paintings 2026/`, `Life Drawings/`, `Portraits/`) are **not** in Git, because they are large.
+Works marked `hidden` in `content/works.json` get no web copies, and the build only publishes images that the site shows.
 Only the web-sized copies in `public/img` are. Keep the originals next to the repo to run steps 1 and 2.
 
 ## Editing content

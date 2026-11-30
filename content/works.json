@@ -905,7 +905,7 @@
       "notes": []
     },
     {
-      "id": "self-portrait",
+      "id": "self-portrait-painting-copy",
       "category": "paintings",
       "title": "Self Portrait",
       "year": "2019",
@@ -920,7 +920,7 @@
       "notes": [
         "Same painting as in Portraits. Hidden here, shown in Portraits."
       ],
-      "duplicateOf": "self-portrait-2"
+      "duplicateOf": "self-portrait"
     },
     {
       "id": "smouldering-love",
@@ -1883,7 +1883,7 @@
       "notes": []
     },
     {
-      "id": "self-portrait-2",
+      "id": "self-portrait",
       "category": "portraits",
       "title": "Self Portrait",
       "year": "2019",
