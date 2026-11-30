@@ -1,6 +1,35 @@
 // Small touches only. The site works without this file.
 document.documentElement.classList.add('js');
 
+// Sticky bar: tighten once the page has scrolled; on phones, step aside going down, return going up.
+const bar = document.querySelector('.masthead');
+if (bar) {
+  let lastY = scrollY, ticking = false;
+  const narrow = matchMedia('(max-width: 700px)');
+  const update = () => {
+    const y = scrollY;
+    document.body.classList.toggle('scrolled', y > 40);
+    const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
+    if (narrow.matches && y > 160 && goingDown) bar.classList.add('away');
+    if (!narrow.matches || goingUp || y <= 160) bar.classList.remove('away');
+    if (goingDown || goingUp) lastY = y;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('away'));
+  update();
+}
+
+// Home page: underline "statement" in the bar while the statement is on screen.
+const statement = document.querySelector('#statement');
+const statementLink = document.querySelector('.masthead a[href$="#statement"]');
+if (statement && statementLink && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) statementLink.setAttribute('aria-current', 'location');
+    else statementLink.removeAttribute('aria-current');
+  }, { rootMargin: '-40% 0px -50% 0px' }).observe(statement);
+}
+
 // Fade each plate in once, when it has loaded and is on screen.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce && 'IntersectionObserver' in window) {

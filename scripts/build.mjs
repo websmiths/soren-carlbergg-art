@@ -100,7 +100,7 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  ${home ? '<span></span>' : `<a class="wordmark" href="${url()}">${esc(T.site.name.toLowerCase())}</a>`}
+  <a class="wordmark" href="${url()}"${home ? ' tabindex="-1"' : ''}>${esc(T.site.name.toLowerCase())}</a>
   <nav aria-label="Main"><ul>${NAV.map(([href, label]) => `<li><a href="${url(href)}"${active === href ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul></nav>
 </header>
 <main id="main">

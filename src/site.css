@@ -46,16 +46,46 @@ img { display: block; max-width: 100%; height: auto; }
 .skip:focus { left: var(--gutter); top: 8px; background: var(--fg); color: var(--bg); padding: 6px 12px; z-index: 10; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* ---------- masthead ---------- */
+/* ---------- masthead ----------
+   Sticky. Once the page scrolls it tightens up and gets a hairline.
+   On the home page the wordmark only appears then (the cover title is the wordmark until you scroll past it).
+   On phones it also steps aside while you scroll down and comes back when you scroll up. */
 .masthead {
+  position: sticky; top: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap;
   padding: 22px var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: padding 350ms ease, border-color 350ms ease, background-color 350ms ease, transform 350ms ease;
 }
-.wordmark { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.005em; }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .masthead { background: rgb(22 21 20 / 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+.wordmark { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.005em; transition: font-size 350ms ease, opacity 350ms ease; }
 .masthead ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.masthead nav a { font-size: 0.9375rem; color: var(--mute); }
+.masthead nav a { font-size: 0.9375rem; color: var(--mute); transition: color 200ms; }
 .masthead nav a:hover, .masthead nav a[aria-current] { color: var(--fg); }
 .masthead nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+.scrolled .masthead { padding-top: 11px; padding-bottom: 11px; border-bottom-color: var(--line); }
+.scrolled .wordmark { font-size: 1rem; }
+.is-home .wordmark { opacity: 0; pointer-events: none; }
+.is-home.scrolled .wordmark { opacity: 1; pointer-events: auto; }
+
+/* leave room for the sticky bar when jumping to an anchor */
+html { scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+@media (max-width: 700px) {
+  .scrolled .masthead { flex-wrap: nowrap; }
+  .scrolled .wordmark { display: none; }
+  .scrolled .masthead nav { overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+  .scrolled .masthead nav::-webkit-scrollbar { display: none; }
+  .scrolled .masthead ul { flex-wrap: nowrap; gap: 1.25rem; white-space: nowrap; }
+  .masthead.away { transform: translateY(-100%); }
+  html { scroll-padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .masthead, .wordmark { transition: none; } }
 
 .colophon { padding: 48px var(--gutter) 28px; color: var(--dim); font-size: 0.8125rem; }
 .colophon p { margin: 0; }
