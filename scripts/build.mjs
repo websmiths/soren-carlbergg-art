@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -16,6 +17,9 @@ const { works: allWorks, photos } = read('content/works.json');
 const IMGS = read('content/images.json');
 const T = read('content/text.json');
 const TRANSITIONS = fs.readFileSync(path.join(ROOT, 'src/transitions.js'), 'utf8');
+// Version tag on CSS/JS links, so browsers fetch the new file after each change.
+const ver = (f) => createHash('md5').update(fs.readFileSync(path.join(ROOT, 'src', f))).digest('hex').slice(0, 8);
+const V = { css: ver('site.css'), js: ver('site.js') };
 
 const CATS = [
   { id: 'paintings', title: 'Paintings', views: ['book', 'sheet', 'wall'], numerals: 'arabic' },
@@ -65,7 +69,7 @@ const CODE_OF = Object.fromEntries(CODES.map(([c, m]) => [m, c]));
 const mediumHtml = (m) => (CODE_OF[m] ? `<abbr title="${esc(lower(m))}">${CODE_OF[m]}</abbr>` : esc(lower(m)));
 const metaLine = (w) => [w.sitter && esc(w.sitter), w.caption && esc(w.caption), w.medium && mediumHtml(w.medium), esc(sizeText(w.size))].filter(Boolean).join(' · ');
 const usesCodes = (list) => list.some((w) => CODE_OF[w.medium]);
-const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4.3" /><circle cx="8" cy="4.9" r="0.6" fill="currentColor" stroke="none" /></svg>`;
+const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4.3" /><circle cx="8" cy="4.8" r="1" fill="currentColor" stroke="none" /></svg>`;
 const keyButton = `<button class="key-toggle" type="button" popovertarget="media-key" aria-label="Key to medium codes">${keyIcon}<span>key</span></button>`;
 const mediaKey = () => `
 <aside id="media-key" class="key-panel" popover aria-label="Key to medium codes">
@@ -94,9 +98,9 @@ function page({ title, desc = T.site.description, body, active = '', cls = '', o
 ${og ? `<meta property="og:image" content="${og}">` : ''}
 <meta name="theme-color" content="#161514">
 <link rel="preload" href="${url('fonts/commissioner.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${url('site.css')}">
+<link rel="stylesheet" href="${url('site.css')}?v=${V.css}">
 <link rel="icon" href="${url('favicon.svg')}" type="image/svg+xml">
-<script defer src="${url('site.js')}"></script>
+<script defer src="${url('site.js')}?v=${V.js}"></script>
 <link rel="expect" href="#end" blocking="render">
 <script>${TRANSITIONS}</script>
 </head>

@@ -10,6 +10,7 @@
 }
 
 :root {
+  --fade: 300ms cubic-bezier(.25, .1, .25, 1);
   --bg: #161514;
   --fg: #f2efe9;
   --text: #e8e4dc;
@@ -42,10 +43,10 @@ a {
   color: inherit;
   text-decoration-line: underline; text-decoration-color: transparent;
   text-underline-offset: 5px; text-decoration-thickness: 1px;
-  transition: color 250ms ease, text-decoration-color 250ms ease, opacity 250ms ease;
+  transition: color var(--fade), text-decoration-color var(--fade), opacity var(--fade);
 }
 a:hover { text-decoration-color: currentColor; }
-button { transition: color 250ms ease, background-color 250ms ease, border-color 250ms ease, opacity 250ms ease; }
+button { transition: color var(--fade), background-color var(--fade), border-color var(--fade), opacity var(--fade); }
 @media (prefers-reduced-motion: reduce) { a, button { transition: none; } }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 img { display: block; max-width: 100%; height: auto; }
@@ -71,9 +72,18 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .wordmark { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.005em; transition: font-size 350ms ease, opacity 350ms ease; }
 .masthead ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.masthead nav a { font-size: 0.9375rem; color: var(--mute); transition: color 250ms ease, text-decoration-color 250ms ease; }
+.masthead nav a { font-size: 0.9375rem; color: var(--mute); }
 .masthead nav a:hover, .masthead nav a[aria-current] { color: var(--fg); }
-.masthead nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+/* Menu, view switch and pager: a 1px line draws in under the word on hover and stays under the current one. */
+.masthead nav a, .views a, .views [aria-current], .pager a, .close, .key-close {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  padding-bottom: 3px;
+  transition: color var(--fade), background-size 350ms cubic-bezier(.2, .7, .2, 1);
+}
+.masthead nav a:hover, .masthead nav a[aria-current], .views a:hover, .views [aria-current],
+.pager a:hover, .close:hover, .key-close:hover { background-size: 100% 1px; text-decoration: none; }
+.views a:hover, .pager a:hover { color: var(--fg); }
 
 .scrolled .masthead { padding-top: 11px; padding-bottom: 11px; border-bottom-color: var(--line); }
 .scrolled .wordmark { font-size: 1rem; }
@@ -129,7 +139,7 @@ html { scroll-padding-top: 72px; }
 .gallery-head h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .gallery-head .count { margin: 0; color: var(--dim); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .views { margin: 0 0 0 auto; font-size: 0.875rem; color: var(--mute); }
-.views [aria-current] { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.views [aria-current] { color: var(--fg); }
 .views .sep { color: var(--dim); }
 
 /* ---------- view A: the book ---------- */
@@ -162,7 +172,7 @@ html { scroll-padding-top: 72px; }
 .sheet .tt {
   position: absolute; left: 0; right: 0; top: calc(100% - 1.15rem); padding-left: 2.6em;
   font-size: 0.8125rem; font-style: italic; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transition: opacity 200ms;
+  opacity: 0; transition: opacity var(--fade);
 }
 .sheet a:hover .tt, .sheet a:focus-visible .tt { opacity: 1; }
 .sheet a:hover { text-decoration: none; }
@@ -204,7 +214,7 @@ html { scroll-padding-top: 72px; }
 .scale { fill: none; stroke: var(--dim); stroke-width: 1; overflow: visible; flex: none; }
 .details { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; padding: 0; margin: 28px 0 0; }
 .details button { all: unset; cursor: pointer; display: grid; gap: 6px; font-size: 0.75rem; color: var(--dim); text-align: left; }
-.details img { height: 80px; width: auto; outline: 1px solid #000; opacity: 0.6; transition: opacity 200ms; }
+.details img { height: 80px; width: auto; outline: 1px solid #000; opacity: 0.6; transition: opacity var(--fade); }
 .details button[aria-pressed="true"] img, .details button:hover img { opacity: 1; }
 .details button[aria-pressed="true"] span { color: var(--fg); }
 .details button:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
@@ -282,7 +292,7 @@ abbr[title] { text-decoration: none; letter-spacing: 0.04em; cursor: help; }
   background: none; border: 1px solid var(--line); border-radius: 0; padding: 3px 8px; margin-left: 6px; cursor: pointer;
 }
 .key-toggle:hover { color: var(--fg); border-color: var(--mute); background: rgb(242 239 233 / 0.05); }
-.key-toggle svg { width: 14px; height: 14px; transform: translateY(2px); }
+.key-toggle svg { width: 14px; height: 14px; transform: translateY(2px); stroke-width: 1.7; }
 .gallery-head .key-toggle { margin-left: 0; }
 .key-toggle svg, .key-panel svg { fill: none; stroke: currentColor; stroke-width: 1; }
 .key-panel {
@@ -300,7 +310,7 @@ abbr[title] { text-decoration: none; letter-spacing: 0.04em; cursor: help; }
 .key-panel dt { color: var(--fg); letter-spacing: 0.04em; }
 .key-panel dd { margin: 0; }
 .key-panel .m { font-size: 0.875rem; }
-.key-close { font: inherit; font-size: 0.875rem; color: var(--mute); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.key-close { font: inherit; font-size: 0.875rem; color: var(--mute); background: none; border: 0; padding: 0; cursor: pointer; }
 .key-close:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .key-panel { transition: none; } }
 @media print { .key-toggle, .key-panel { display: none; } }
@@ -344,7 +354,7 @@ html:active-view-transition-type(plate)::view-transition-new(root) { animation: 
 .hot-next { right: 0; justify-content: flex-end; cursor: e-resize; }
 .hot span {
   display: grid; place-items: center; width: 44px; height: 64px;
-  background: rgb(22 21 20 / 0.6); color: var(--fg); opacity: 0; transition: opacity 250ms ease;
+  background: rgb(22 21 20 / 0.6); color: var(--fg); opacity: 0; transition: opacity var(--fade);
 }
 .hot svg { fill: none; stroke: currentColor; stroke-width: 1.25; }
 .hot:hover span { opacity: 1; }
