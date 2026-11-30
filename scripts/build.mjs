@@ -128,7 +128,7 @@ function viewSwitch(cat, current) {
 }
 function galleryHead(cat, view, extra = '') {
   const key = usesCodes(byCat[cat.id]) && view !== 'sheet' ? keyButton : '';
-  return `<header class="gallery-head">
+  return `<header class="gallery-head" data-gallery="${cat.id}">
   <h1>${cat.title.toLowerCase()}</h1>
   <p class="count">${byCat[cat.id].length} plates${extra}</p>
   ${viewSwitch(cat, view)}${key}
@@ -153,7 +153,7 @@ function bookView(cat) {
 function sheetView(cat) {
   const list = byCat[cat.id];
   return galleryHead(cat, 'sheet') + `<ol class="sheet">${list.map((w) => `
-<li style="--ar:${ar(w.image).toFixed(4)}"><a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `calc(${ar(w.image).toFixed(3)} * 240px)` })}<span class="no">${w.plate}</span><span class="tt">${esc(w.title)}${w.year ? `, ${w.year}` : ''}</span></a></li>`).join('')}
+<li id="${w.id}" style="--ar:${ar(w.image).toFixed(4)}"><a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `calc(${ar(w.image).toFixed(3)} * 240px)` })}<span class="no">${w.plate}</span><span class="tt">${esc(w.title)}${w.year ? `, ${w.year}` : ''}</span></a></li>`).join('')}
 </ol>`;
 }
 
@@ -163,7 +163,7 @@ function wallView(cat) {
   return galleryHead(cat, 'wall', ` · shown to scale`) + `
 <div class="wall" tabindex="0" aria-label="Paintings hung to scale. Scroll sideways.">
   <div class="scalebar" aria-hidden="true"><span>1 m</span></div>
-  ${list.map((w) => `<figure class="hung" style="--h:${w.size.h};--w:${w.size.w}">
+  ${list.map((w) => `<figure class="hung" id="${w.id}" style="--h:${w.size.h};--w:${w.size.w}">
     <a href="${workUrl(w)}">${img(w.image, { alt: altText(w), sizes: `calc(${w.size.w} * 0.4vh)` })}</a>
     <figcaption><i>${titleHtml(w)}</i> ${w.year}<br><span class="m">${sizeText(w.size)}</span></figcaption>
   </figure>`).join('')}
@@ -199,16 +199,21 @@ function workPage(w) {
     return [rel, { srcset: m.sizes.map((x) => `${url(`img/${m.slug}-${x}.webp`)} ${x}w`).join(', '), ar: (m.width / m.height).toFixed(4), w: m.width, h: m.height, color: m.color }];
   }));
   const body = `
-<article class="work" data-prev="${prev ? workUrl(prev) : ''}" data-next="${next ? workUrl(next) : ''}" data-up="${url(`${w.category}/`)}#${w.id}">
+<article class="work" data-cat="${w.category}" data-id="${w.id}" data-prev="${prev ? workUrl(prev) : ''}" data-next="${next ? workUrl(next) : ''}" data-up="${url(`${w.category}/`)}#${w.id}">
+  <div class="work-top">
+    <a class="close up-link" href="${url(`${w.category}/`)}#${w.id}" aria-label="Close, back to ${w.cat.title.toLowerCase()}"><span>close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" /></svg></a>
+  </div>
   <figure class="plate solo">
-    ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - 230px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main', thumbBg: true })}
+    ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - 264px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main', thumbBg: true })}
+    ${prev ? `<a class="hot hot-prev" href="${workUrl(prev)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M10.5 2.5L5 8l5.5 5.5" /></svg></span></a>` : ''}
+    ${next ? `<a class="hot hot-next" href="${workUrl(next)}" tabindex="-1" aria-hidden="true"><span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M5.5 2.5L11 8l-5.5 5.5" /></svg></span></a>` : ''}
   </figure>
   <div class="label">
     ${scaleGlyph(w)}
     <div>
       <h1><i>${titleHtml(w)}</i>${w.year ? `<span class="yr">&ensp;${w.year}</span>` : ''}</h1>
       ${metaLine(w) ? `<p class="m">${metaLine(w)}${CODE_OF[w.medium] ? ` ${keyButton}` : ''}</p>` : ''}
-      <p class="plate-no">Plate ${w.plate} of ${list.length} · <a href="${url(`${w.category}/`)}#${w.id}">${w.cat.title.toLowerCase()}</a></p>
+      <p class="plate-no">Plate ${w.plate} of ${list.length} · <a class="up-link" href="${url(`${w.category}/`)}#${w.id}">${w.cat.title.toLowerCase()}</a></p>
       <p class="enquire"><a href="${url('contact/')}?work=${encodeURIComponent(`‘${w.title}’${w.year ? ` ${w.year}` : ''}`)}">enquire about this work</a></p>
     </div>
   </div>

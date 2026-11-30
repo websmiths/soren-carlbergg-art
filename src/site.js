@@ -51,9 +51,58 @@ if (!reduce && 'IntersectionObserver' in window) {
 
 const typing = (e) => /input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey;
 
-// Single work: ←/→ for previous/next, Esc back to the gallery, detail switching.
+// Galleries remember which view you used, so "close" on a work page goes back to it.
+const galleryHead = document.querySelector('.gallery-head[data-gallery]');
+if (galleryHead) sessionStorage.setItem(`gallery:${galleryHead.dataset.gallery}`, location.pathname);
+
+// Single work: ←/→ for previous/next, Esc or "close" back to the gallery, swipe on touch, detail switching.
 const work = document.querySelector('.work');
 if (work) {
+  const lastView = sessionStorage.getItem(`gallery:${work.dataset.cat}`);
+  if (lastView) {
+    const up = `${lastView}#${work.dataset.id}`;
+    work.dataset.up = up;
+    work.querySelectorAll('a.up-link').forEach((a) => { a.href = up; });
+  }
+
+  // Swipe left/right on the picture (touch and pen only; mouse uses the side zones).
+  const fig = work.querySelector('.solo');
+  const pic = fig.querySelector('img.main');
+  let start = null, swiped = false;
+  fig.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    start = { x: e.clientX, y: e.clientY, dx: 0, horizontal: null };
+  });
+  fig.addEventListener('pointermove', (e) => {
+    if (!start || !e.isPrimary) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (start.horizontal === null && Math.hypot(dx, dy) > 10) start.horizontal = Math.abs(dx) > Math.abs(dy);
+    if (!start.horizontal) return;
+    start.dx = dx;
+    fig.classList.add('dragging');
+    pic.style.transform = `translateX(${dx * 0.6}px)`;
+    pic.style.opacity = String(Math.max(0.4, 1 - Math.abs(dx) / 600));
+  });
+  const end = () => {
+    if (!start) return;
+    const { dx, horizontal } = start;
+    start = null;
+    fig.classList.remove('dragging');
+    const target = dx < 0 ? work.dataset.next : work.dataset.prev;
+    if (horizontal && Math.abs(dx) > 60 && target) {
+      swiped = true;
+      location.href = target;
+      return;
+    }
+    pic.style.transform = '';
+    pic.style.opacity = '';
+  };
+  fig.addEventListener('pointerup', end);
+  fig.addEventListener('pointercancel', end);
+  // a swipe that started on a side zone must not also count as a tap on it
+  fig.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  addEventListener('pageshow', () => { pic.style.transform = ''; pic.style.opacity = ''; });
+
   addEventListener('keydown', (e) => {
     if (typing(e)) return;
     const go = { ArrowLeft: work.dataset.prev, ArrowRight: work.dataset.next, Escape: work.dataset.up }[e.key];
@@ -65,7 +114,7 @@ if (work) {
     const v = data[btn.dataset.src];
     main.srcset = v.srcset; main.width = v.w; main.height = v.h;
     main.style.setProperty('--ar', v.ar); main.style.background = v.color;
-    main.sizes = `min(92vw, calc((100vh - 230px) * ${v.ar}))`;
+    main.sizes = `min(92vw, calc((100vh - 264px) * ${v.ar}))`;
     work.querySelectorAll('.details button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
   }));
 }

@@ -187,7 +187,7 @@ html { scroll-padding-top: 72px; }
 /* ---------- single work ---------- */
 .work { display: grid; grid-template-columns: 1fr; padding: 2vh var(--gutter) 0; max-width: 1600px; margin: 0 auto; }
 .work .solo { display: grid; place-items: center; }
-.work .solo img { max-height: calc(100svh - 230px); max-width: 92vw; width: auto; }
+.work .solo img { max-height: calc(100svh - 264px); max-width: 92vw; width: auto; }
 .work .label { display: flex; justify-content: flex-end; align-items: flex-end; gap: 18px; margin-top: 18px; text-align: right; }
 .work h1 { font-weight: 400; font-size: 1.25rem; margin: 0; }
 .work h1 .yr { font-variant-numeric: lining-nums; }
@@ -319,3 +319,26 @@ html:active-view-transition-type(plate)::view-transition-new(root) { animation: 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* ---------- single work: close, side click zones, swipe ---------- */
+.work-top { display: flex; justify-content: flex-end; min-height: 34px; align-items: center; }
+.close { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--mute); padding: 4px 0 4px 8px; }
+.close svg { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.close:hover { color: var(--fg); text-decoration: none; }
+.work .solo { position: relative; touch-action: pan-y pinch-zoom; }
+.work .solo img.main { transition: transform 250ms ease, opacity 250ms ease; }
+.work .solo.dragging img.main { transition: none; }
+.hot {
+  position: absolute; top: 0; bottom: 0; width: 40%; z-index: 1;
+  display: flex; align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hot-prev { left: 0; justify-content: flex-start; cursor: w-resize; }
+.hot-next { right: 0; justify-content: flex-end; cursor: e-resize; }
+.hot span {
+  display: grid; place-items: center; width: 44px; height: 64px;
+  background: rgb(22 21 20 / 0.6); color: var(--fg); opacity: 0; transition: opacity 250ms ease;
+}
+.hot svg { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.hot:hover span { opacity: 1; }
+.hot:hover { text-decoration: none; }
+@media (hover: none) { .hot { cursor: default; } .hot span { display: none; } }
