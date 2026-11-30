@@ -58,9 +58,7 @@
       "image": "Paintings 2026/AMBASSADORES OF AWKWARD NEGOTIATIONS 2026 mmob 91x120.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Book cover says 2022, file name says 2026"
-      ]
+      "notes": []
     },
     {
       "id": "ancient-paths",
@@ -242,8 +240,10 @@
       },
       "image": "Paintings 2026/DANCER FIXING SHOE 1987 pastels  50x41.jpeg",
       "details": [],
-      "hidden": false,
-      "notes": []
+      "hidden": true,
+      "notes": [
+        "Removed from the site at Soren’s request (30 Nov 2026 feedback)"
+      ]
     },
     {
       "id": "dream-of-heart",
@@ -443,7 +443,6 @@
       "details": [],
       "hidden": true,
       "notes": [
-        "No size in file name",
         "Same painting as in Portraits. Hidden here, shown in Portraits."
       ],
       "duplicateOf": "jim-willebrant-and-his-surveyors-stick"
@@ -633,9 +632,7 @@
       "image": "Paintings 2026/NEW OREDER 2022 mixed canvas 120x100.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"NEW OREDER 2022 mixed canvas 120x100\" → \"NEW Order 2022 mixed canvas 120x100\""
-      ]
+      "notes": []
     },
     {
       "id": "new-safety-helmet-1",
@@ -788,9 +785,9 @@
       },
       "image": "Paintings 2026/RECLING NUDE 1987  pencil  41x51.jpeg",
       "details": [],
-      "hidden": false,
+      "hidden": true,
       "notes": [
-        "Spelling fixed from file name: \"RECLING NUDE 1987 pencil 41x51\" → \"Reclining NUDE 1987 pencil 41x51\""
+        "Removed from the site at Soren’s request (30 Nov 2026 feedback)"
       ]
     },
     {
@@ -850,8 +847,10 @@
       },
       "image": "Paintings 2026/ROXANNE 2012 oc 45x45.jpeg",
       "details": [],
-      "hidden": false,
-      "notes": []
+      "hidden": true,
+      "notes": [
+        "Removed from the site at Soren’s request (30 Nov 2026 feedback)"
+      ]
     },
     {
       "id": "rusty-miller",
@@ -965,8 +964,10 @@
       },
       "image": "Paintings 2026/STANDING NUDE 1970  conte' on paper  61x36.jpeg",
       "details": [],
-      "hidden": false,
-      "notes": []
+      "hidden": true,
+      "notes": [
+        "Removed from the site at Soren’s request (30 Nov 2026 feedback)"
+      ]
     },
     {
       "id": "started-out-so-innocently",
@@ -995,9 +996,7 @@
       "image": "Paintings 2026/STORM OVER BEXHILL 1985 oils canvas 180x141.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Two files: one says 1985, one says 1987. Which is right?"
-      ]
+      "notes": []
     },
     {
       "id": "storm-over-bexhill-2",
@@ -1010,7 +1009,6 @@
       "details": [],
       "hidden": true,
       "notes": [
-        "No size in file name",
         "Same painting as the 1985 file. Hidden."
       ],
       "duplicateOf": "storm-over-bexhill"
@@ -1043,9 +1041,7 @@
       "image": "Paintings 2026/SUBMERCIBLES AT WORK 2012mmoc 76x101.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"SUBMERCIBLES AT WORK 2012mmoc 76x101\" → \"Submersibles AT WORK 2012mmoc 76x101\""
-      ]
+      "notes": []
     },
     {
       "id": "suppressed",
@@ -1060,9 +1056,7 @@
       "image": "Paintings 2026/SURPRESSED 2009  aoc  91x102.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"SURPRESSED 2009 aoc 91x102\" → \"Suppressed 2009 aoc 91x102\""
-      ]
+      "notes": []
     },
     {
       "id": "the-crush-of-my-humanity",
@@ -1150,9 +1144,7 @@
       "image": "Paintings 2026/THE WORLD ON IT'S EAR 2012 mixed canvas 91x121.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Keep \"It's\" as written, or change to \"Its\"?"
-      ]
+      "notes": []
     },
     {
       "id": "the-world-on-its-ear-2",
@@ -1205,7 +1197,7 @@
       "category": "paintings",
       "title": "Ups and Downs",
       "year": "2010",
-      "medium": "",
+      "medium": "Mixed media on canvas",
       "size": {
         "h": 91,
         "w": 121
@@ -1342,9 +1334,7 @@
       "image": "Life Drawings/Black conte nude.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Medium guessed from file name \"Black conte nude\""
-      ]
+      "notes": []
     },
     {
       "id": "couple",
@@ -1404,9 +1394,7 @@
       "image": "Life Drawings/Female pencil portarit.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"Female pencil portarit\" → \"Female pencil portrait\""
-      ]
+      "notes": []
     },
     {
       "id": "female-portrait-profile",
@@ -1430,9 +1418,7 @@
       "image": "Life Drawings/Female torso - cont.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"Female torso - cont\" → \"Female torso - conte\""
-      ]
+      "notes": []
     },
     {
       "id": "front-view-male-nude-on-stool",
@@ -1480,9 +1466,7 @@
       "image": "Life Drawings/INude seated on stool - black conte.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"INude seated on stool - black conte\" → \"Nude seated on stool - black conte\""
-      ]
+      "notes": []
     },
     {
       "id": "male-and-female-reclining-nudes",
@@ -1518,9 +1502,7 @@
       "image": "Life Drawings/Nude on couch, back view, black & ochre conte.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Medium guessed from file name \"Nude on couch, back view, black & ochre conte\""
-      ]
+      "notes": []
     },
     {
       "id": "nude-on-stool",
@@ -1844,9 +1826,7 @@
       "image": "Life Drawings/resting femal nude - conte.jpeg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Spelling fixed from file name: \"resting femal nude - conte\" → \"resting female nude - conte\""
-      ]
+      "notes": []
     },
     {
       "id": "buttery-baz",
@@ -1862,9 +1842,7 @@
       "image": "Portraits/Buttery Baz (Barry Evans) 2014.jpg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Year differs: Paintings file says 2011, Portraits file says 2014"
-      ]
+      "notes": []
     },
     {
       "id": "dan-frogan-aura",
@@ -1902,9 +1880,7 @@
       "image": "Portraits/Jim Willebrant & His Surveyors Stick 2016.jpg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Year differs: Paintings file says 2012, Portraits file says 2016"
-      ]
+      "notes": []
     },
     {
       "id": "self-portrait-2",
@@ -1948,9 +1924,7 @@
       "image": "Portraits/Waterman - Rusty Miller 2015.jpg",
       "details": [],
       "hidden": false,
-      "notes": [
-        "Year differs: Paintings file says 2013, Portraits file says 2015"
-      ]
+      "notes": []
     }
   ],
   "photos": [

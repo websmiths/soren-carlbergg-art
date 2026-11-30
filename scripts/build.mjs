@@ -54,14 +54,32 @@ const byCat = Object.fromEntries(CATS.map((c) => {
 const workUrl = (w) => url(`${w.category}/${w.id}/`);
 const titleHtml = (w) => `‘${esc(w.title)}’`;
 const altText = (w) => [w.title, w.sitter && `portrait of ${w.sitter}`, w.year, w.medium && lower(w.medium), sizeText(w.size)].filter(Boolean).join(', ');
-const metaLine = (w) => [w.sitter, w.caption, w.medium && lower(w.medium), sizeText(w.size)].filter(Boolean).map(esc).join(' · ');
+// Soren's own medium codes, shown in captions with a key (see mediaKey).
+const CODES = [
+  ['MMOC', 'Mixed media on canvas'], ['MMOB', 'Mixed media on board'],
+  ['AOC', 'Acrylic on canvas'], ['AOB', 'Acrylic on board'],
+  ['OC', 'Oil on canvas'], ['OOB', 'Oil on board'],
+];
+const CODE_OF = Object.fromEntries(CODES.map(([c, m]) => [m, c]));
+const mediumHtml = (m) => (CODE_OF[m] ? `<abbr title="${esc(lower(m))}">${CODE_OF[m]}</abbr>` : esc(lower(m)));
+const metaLine = (w) => [w.sitter && esc(w.sitter), w.caption && esc(w.caption), w.medium && mediumHtml(w.medium), esc(sizeText(w.size))].filter(Boolean).join(' · ');
+const usesCodes = (list) => list.some((w) => CODE_OF[w.medium]);
+const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" /><path d="M4 6h3M4 8.5h3M4 11h3M9 6h3M9 8.5h3M9 11h3" /></svg>`;
+const keyButton = `<button class="key-toggle" type="button" popovertarget="media-key" aria-label="Key to medium codes">${keyIcon}<span>key</span></button>`;
+const mediaKey = () => `
+<aside id="media-key" class="key-panel" popover aria-label="Key to medium codes">
+  <h2>key</h2>
+  <dl>${CODES.map(([c, m]) => `<div><dt>${c}</dt><dd>${lower(m)}</dd></div>`).join('')}</dl>
+  <p class="m">Sizes are height × width.</p>
+  <button type="button" class="key-close" popovertarget="media-key" popovertargetaction="hide">close</button>
+</aside>`;
 
 // ---------- layout ----------
 const NAV = [
   ['paintings/', 'paintings'], ['life-drawings/', 'life drawings'], ['portraits/', 'portraits'],
-  ['statement/', 'statement'], ['cv/', 'cv'], ['contact/', 'contact'],
+  ['#statement', 'statement'], ['cv/', 'cv'], ['contact/', 'contact'],
 ];
-function page({ title, desc = T.site.description, body, active = '', cls = '', og = '', home = false }) {
+function page({ title, desc = T.site.description, body, active = '', cls = '', og = '', home = false, key = false }) {
   const full = title ? `${title} – ${T.site.name}` : `the art of ${T.site.name}`;
   return `<!doctype html>
 <html lang="en-AU">
@@ -88,6 +106,7 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 <main id="main">
 ${body}
 </main>
+${key ? mediaKey() : ''}
 <footer class="colophon">
   <p>© ${new Date().getFullYear()} ${esc(T.site.name)} · ${esc(T.site.studio)}</p>
 </footer>
@@ -105,10 +124,11 @@ function viewSwitch(cat, current) {
   }).join('<span class="sep" aria-hidden="true"> · </span>')}</p>`;
 }
 function galleryHead(cat, view, extra = '') {
+  const key = usesCodes(byCat[cat.id]) && view !== 'sheet' ? keyButton : '';
   return `<header class="gallery-head">
   <h1>${cat.title.toLowerCase()}</h1>
   <p class="count">${byCat[cat.id].length} plates${extra}</p>
-  ${viewSwitch(cat, view)}
+  ${viewSwitch(cat, view)}${key}
 </header>`;
 }
 
@@ -184,7 +204,7 @@ function workPage(w) {
     ${scaleGlyph(w)}
     <div>
       <h1><i>${titleHtml(w)}</i>${w.year ? `<span class="yr">&ensp;${w.year}</span>` : ''}</h1>
-      ${metaLine(w) ? `<p class="m">${metaLine(w)}</p>` : ''}
+      ${metaLine(w) ? `<p class="m">${metaLine(w)}${CODE_OF[w.medium] ? ` ${keyButton}` : ''}</p>` : ''}
       <p class="plate-no">Plate ${w.plate} of ${list.length} · <a href="${url(`${w.category}/`)}#${w.id}">${w.cat.title.toLowerCase()}</a></p>
       <p class="enquire"><a href="${url('contact/')}?work=${encodeURIComponent(`‘${w.title}’${w.year ? ` ${w.year}` : ''}`)}">enquire about this work</a></p>
     </div>
@@ -197,14 +217,27 @@ function workPage(w) {
   <script type="application/json" class="views-data">${JSON.stringify(data)}</script>
 </article>`;
   const ogImg = IMGS[w.image] ? url(`img/${IMGS[w.image].slug}.jpg`) : '';
-  return page({ title: w.title, desc: altText(w), body, active: `${w.category}/`, cls: 'is-work', og: ogImg });
+  return page({ title: w.title, desc: altText(w), body, active: `${w.category}/`, cls: 'is-work', og: ogImg, key: Boolean(CODE_OF[w.medium]) });
 }
 
 // ---------- text pages ----------
+function statementSection() {
+  const s = T.statement;
+  const ph = photos.map((p) => `<figure class="plate small">${img(p.image, { alt: p.caption, sizes: '(max-width: 700px) 92vw, 36rem' })}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+  return `<article class="prose statement" id="statement">
+  <h2>${s.title.toLowerCase()} <span class="yr">${s.year}</span></h2>
+  ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
+  <hr>
+  <blockquote class="quote">${s.quote.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
+  <p class="sign"><i>${esc(T.site.name)}</i></p>
+  <div class="photos">${ph}</div>
+</article>`;
+}
+
 function homePage() {
   const c = allWorks.find((w) => w.id === T.home.cover);
   const counts = CATS.map((cat) => `<li><a href="${url(cat.id + '/')}"><span>${cat.title.toLowerCase()}</span><span class="dots" aria-hidden="true"></span><span class="n">${byCat[cat.id].length}</span></a></li>`).join('')
-    + ['statement', 'cv', 'contact'].map((p) => `<li><a href="${url(p + '/')}"><span>${p}</span></a></li>`).join('');
+    + ['cv', 'contact'].map((p) => `<li><a href="${url(p + '/')}"><span>${p}</span></a></li>`).join('');
   const body = `
 <section class="cover" style="--car:${ar(c.image).toFixed(4)}">
   <h1>the art of ${esc(T.site.name)}</h1>
@@ -213,26 +246,12 @@ function homePage() {
     <figcaption><i>${titleHtml(c)}</i>&ensp;${c.year}</figcaption>
   </figure>
 </section>
+${statementSection()}
 <section class="contents" aria-label="Contents">
   <h2>contents</h2>
   <ol>${counts}</ol>
-</section>
-<blockquote class="epigraph"><p>“${esc(T.home.epigraph)}”</p><footer><a href="${url('statement/')}">artist statement</a></footer></blockquote>`;
+</section>`;
   return page({ body, home: true, cls: 'is-home', og: url(`img/${IMGS[c.image].slug}.jpg`) });
-}
-
-function statementPage() {
-  const s = T.statement;
-  const ph = photos.map((p) => `<figure class="plate small">${img(p.image, { alt: p.caption, sizes: '(max-width: 700px) 92vw, 34rem' })}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
-  const body = `<article class="prose">
-  <h1>${s.title.toLowerCase()} <span class="yr">${s.year}</span></h1>
-  ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
-  <p class="sign"><i>${esc(T.site.name)}</i>, Rosebank ${s.year}</p>
-  <hr>
-  <blockquote class="quote">${s.quote.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
-  <div class="photos">${ph}</div>
-</article>`;
-  return page({ title: s.title, body, active: 'statement/' });
 }
 
 function cvPage() {
@@ -297,11 +316,11 @@ for (const cat of CATS) {
   const render = { book: bookView, sheet: sheetView, wall: wallView };
   cat.views.forEach((v, i) => {
     write(i === 0 ? `${cat.id}/index.html` : `${cat.id}/${v}/index.html`,
-      page({ title: cat.title, body: render[v](cat), active: `${cat.id}/`, cls: `is-${v}` }));
+      page({ title: cat.title, body: render[v](cat), active: `${cat.id}/`, cls: `is-${v}`, key: usesCodes(byCat[cat.id]) && v !== 'sheet' }));
   });
   for (const w of byCat[cat.id]) write(`${cat.id}/${w.id}/index.html`, workPage(w));
 }
-write('statement/index.html', statementPage());
+write('statement/index.html', `<!doctype html><meta charset="utf-8"><title>Artist Statement</title><meta http-equiv="refresh" content="0; url=${url('#statement')}"><link rel="canonical" href="${url('#statement')}"><a href="${url('#statement')}">Artist statement</a>`);
 write('cv/index.html', cvPage());
 write('contact/index.html', contactPage());
 write('contact/thanks/index.html', thanksPage());
