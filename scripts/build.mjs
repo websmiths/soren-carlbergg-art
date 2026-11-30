@@ -15,6 +15,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const { works: allWorks, photos } = read('content/works.json');
 const IMGS = read('content/images.json');
 const T = read('content/text.json');
+const TRANSITIONS = fs.readFileSync(path.join(ROOT, 'src/transitions.js'), 'utf8');
 
 const CATS = [
   { id: 'paintings', title: 'Paintings', views: ['book', 'sheet', 'wall'], numerals: 'arabic' },
@@ -31,12 +32,12 @@ const roman = (n) => [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, '
 const sizeText = (s) => (s && s.h ? `${s.h} × ${s.w} cm` : '');
 const lower = (s = '') => s.charAt(0).toLowerCase() + s.slice(1);
 
-function img(rel, { sizes = '100vw', cls = '', alt = '', eager = false } = {}) {
+function img(rel, { sizes = '100vw', cls = '', alt = '', eager = false, thumbBg = false } = {}) {
   const m = IMGS[rel];
   if (!m) return `<!-- missing image ${esc(rel)} -->`;
   const srcset = m.sizes.map((w) => `${url(`img/${m.slug}-${w}.webp`)} ${w}w`).join(', ');
   const fallback = url(`img/${m.slug}-${m.sizes.find((w) => w >= 960) || m.sizes.at(-1)}.webp`);
-  return `<img class="${cls}" src="${fallback}" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--ar:${(m.width / m.height).toFixed(4)};background:${m.color}">`;
+  return `<img class="${cls}" src="${fallback}" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--ar:${(m.width / m.height).toFixed(4)};background:${m.color}${thumbBg ? ` url(${url(`img/${m.slug}-${m.sizes.find((w) => w >= 960) || m.sizes.at(-1)}.webp`)}) center / 100% 100% no-repeat` : ''}">`;
 }
 const ar = (rel) => (IMGS[rel] ? IMGS[rel].width / IMGS[rel].height : 1);
 
@@ -96,6 +97,8 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 <link rel="stylesheet" href="${url('site.css')}">
 <link rel="icon" href="${url('favicon.svg')}" type="image/svg+xml">
 <script defer src="${url('site.js')}"></script>
+<link rel="expect" href="#end" blocking="render">
+<script>${TRANSITIONS}</script>
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
@@ -107,7 +110,7 @@ ${og ? `<meta property="og:image" content="${og}">` : ''}
 ${body}
 </main>
 ${key ? mediaKey() : ''}
-<footer class="colophon">
+<footer class="colophon" id="end">
   <p>© ${new Date().getFullYear()} ${esc(T.site.name)} · ${esc(T.site.studio)}</p>
 </footer>
 </body>
@@ -198,7 +201,7 @@ function workPage(w) {
   const body = `
 <article class="work" data-prev="${prev ? workUrl(prev) : ''}" data-next="${next ? workUrl(next) : ''}" data-up="${url(`${w.category}/`)}#${w.id}">
   <figure class="plate solo">
-    ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - 230px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main' })}
+    ${img(w.image, { alt: altText(w), sizes: `min(92vw, calc((100vh - 230px) * ${ar(w.image).toFixed(3)}))`, eager: true, cls: 'main', thumbBg: true })}
   </figure>
   <div class="label">
     ${scaleGlyph(w)}
