@@ -65,7 +65,7 @@ const CODE_OF = Object.fromEntries(CODES.map(([c, m]) => [m, c]));
 const mediumHtml = (m) => (CODE_OF[m] ? `<abbr title="${esc(lower(m))}">${CODE_OF[m]}</abbr>` : esc(lower(m)));
 const metaLine = (w) => [w.sitter && esc(w.sitter), w.caption && esc(w.caption), w.medium && mediumHtml(w.medium), esc(sizeText(w.size))].filter(Boolean).join(' · ');
 const usesCodes = (list) => list.some((w) => CODE_OF[w.medium]);
-const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" /><path d="M4 6h3M4 8.5h3M4 11h3M9 6h3M9 8.5h3M9 11h3" /></svg>`;
+const keyIcon = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4.3" /><circle cx="8" cy="4.9" r="0.6" fill="currentColor" stroke="none" /></svg>`;
 const keyButton = `<button class="key-toggle" type="button" popovertarget="media-key" aria-label="Key to medium codes">${keyIcon}<span>key</span></button>`;
 const mediaKey = () => `
 <aside id="media-key" class="key-panel" popover aria-label="Key to medium codes">
