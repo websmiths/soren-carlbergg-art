@@ -445,7 +445,7 @@
       "notes": [
         "Same painting as in Portraits. Hidden here, shown in Portraits."
       ],
-      "duplicateOf": "jim-willebrant-and-his-surveyors-stick"
+      "duplicateOf": "james-willebrant-and-his-surveyors-stick"
     },
     {
       "id": "jungle-body",
@@ -1385,11 +1385,11 @@
       "notes": []
     },
     {
-      "id": "female-pencil-portrait",
+      "id": "female-portrait",
       "category": "life-drawings",
-      "title": "Female pencil portrait",
+      "title": "Female portrait",
       "year": "",
-      "medium": "",
+      "medium": "Pencil on paper",
       "size": "",
       "image": "Life Drawings/Female pencil portarit.jpeg",
       "details": [],
@@ -1447,7 +1447,7 @@
     {
       "id": "head-and-torso-reclining-female",
       "category": "life-drawings",
-      "title": "Head & Torso, reclining female",
+      "title": "Head & torso, reclining female",
       "year": "",
       "medium": "Pencil on paper",
       "size": "",
@@ -1871,9 +1871,9 @@
       "notes": []
     },
     {
-      "id": "jim-willebrant-and-his-surveyors-stick",
+      "id": "james-willebrant-and-his-surveyors-stick",
       "category": "portraits",
-      "title": "Jim Willebrant & His Surveyors Stick",
+      "title": "James Willebrant & His Surveyor's Stick",
       "year": "2016",
       "medium": "",
       "size": "",

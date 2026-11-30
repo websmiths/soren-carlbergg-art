@@ -17,21 +17,16 @@
 14. Order is good: paintings and portraits newest first. Life drawings have no years (see Round 2, question 1).
 7. **Started Out So Innocently** and **The Book of Undisclosed Truths** stay as they are, without year, medium or size.
 
-## Round 2 – open
+## Round 2 – answered
 
-A few small things from a design and proofreading review. Nothing here is urgent; the site works as it is.
+From a design and proofreading review.
 
-1. **Order of the life drawings.** They have no dates, so they are now grouped by medium: pencil first, then conté, then pastel, each group A to Z. Is that a good order, or would you prefer another (for example your favourites first)?
-2. **Jim Willebrant & His Surveyors Stick** – should it be "Surveyor's Stick" (with an apostrophe)? The CV calls him "James" – is "Jim" right for the painting title?
-3. **Self Portrait** – keep as two words, or "Self-Portrait" with a hyphen?
-4. **Head & Torso, reclining female** – the other drawing titles use small letters after the first word. Change to "Head & torso, reclining female"?
-5. **Female pencil portrait** – the file name gives no medium. Is it pencil on paper?
-6. **Artist statement** – some punctuation suggestions. Only if you like them; they are your words.
-   - "We live in a multi-dimensional world, our perception is limited." → "…world; our perception is limited."
-   - "The paintings do not prescribe meaning; instead they offer space…" → "…instead, they offer space…"
-   - "My process is organic, the materials and the canvas guide…" → "My process is organic: the materials and the canvas guide…"
-   - The older statement writes "multi dimensional" and "two dimensional"; the 2026 one hyphenates them. Hyphenate both?
-7. **CV** – small consistency suggestions:
-   - "long time resident" → "long-time resident"
-   - "One man show" / "one man show" → "Solo show" (or "One-man show") everywhere
-   - Job titles: some are capitalised ("Graphic Artist", "Production Manager"), some not ("Freelance graphic artist"). Make them all the same?
+1. **Order of the life drawings:** grouped by medium (pencil, then conté, then pastel), each group A to Z – okay.
+2. **James Willebrant & His Surveyor's Stick** – "James", with the apostrophe.
+3. **Self Portrait** – stays as two words, no hyphen.
+4. **Life drawing titles** – only the first word has a capital: "Head & torso, reclining female".
+5. **Female portrait** – pencil (was "Female pencil portrait").
+6. **Artist statement** – all punctuation suggestions applied: "world; our perception", "instead, they offer", "organic: the materials", and "multi-dimensional" / "two-dimensional" in both statements.
+7. **CV** – "long-time resident"; "solo show" throughout; job titles in the same style (only the first word capitalised); "freelance" removed.
+
+All questions are answered.
