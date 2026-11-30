@@ -32,8 +32,11 @@ Each gallery can be shown three ways. The first in the list is the default (set 
 
 ## Hosting
 
-Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`).
-For the real domain (`sorencarlberggarts.com`), add it in the repo's Pages settings and a `public/CNAME` file.
+Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`) at https://sorencarlberggarts.com.
+
+- The custom domain and HTTPS are set in the repo's Pages settings (no CNAME file is needed with Actions deploys).
+- DNS is at Wix (where the domain is registered): four A records for `@` → `185.199.108.153`, `.109.153`, `.110.153`, `.111.153`, and a CNAME `www` → `websmiths.github.io`.
+- The old `websmiths.github.io/soren-carlbergg-art/` address forwards to the domain.
 
 ## Fonts
 
