@@ -1934,7 +1934,8 @@
     },
     {
       "image": "Paintings 2026/Soren with 'GOLDIGGER' 2013.JPG",
-      "caption": "Soren with ‘Goldigger’ 2013"
+      "caption": "Soren with ‘Goldigger’ 2013",
+      "hidden": true
     }
   ]
 }

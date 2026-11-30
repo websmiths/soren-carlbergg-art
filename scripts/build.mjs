@@ -223,7 +223,7 @@ function workPage(w) {
 // ---------- text pages ----------
 function statementSection() {
   const s = T.statement;
-  const ph = photos.map((p) => `<figure class="plate small">${img(p.image, { alt: p.caption, sizes: '(max-width: 700px) 92vw, 36rem' })}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+  const ph = photos.filter((p) => !p.hidden).map((p) => `<figure class="plate small">${img(p.image, { alt: p.caption, sizes: '(max-width: 700px) 92vw, 36rem' })}<figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
   return `<article class="prose statement" id="statement">
   <h2>${s.title.toLowerCase()} <span class="yr">${s.year}</span></h2>
   ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
