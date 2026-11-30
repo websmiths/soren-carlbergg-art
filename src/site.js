@@ -21,7 +21,13 @@ addEventListener('load', () => setTimeout(() => document.documentElement.classLi
 const bar = document.querySelector('.masthead');
 if (bar) {
   const root = document.documentElement;
-  const measure = () => { if (!document.body.classList.contains('scrolled')) root.style.setProperty('--mh', `${bar.offsetHeight}px`); };
+  // Exact (fractional) heights: rounding down left a hairline gap under the bar on some phones.
+  const height = () => bar.getBoundingClientRect().height;
+  const barNow = () => root.style.setProperty('--bar-now', `${document.body.classList.contains('bar-away') ? 0 : height()}px`);
+  const measure = () => {
+    if (!document.body.classList.contains('scrolled')) root.style.setProperty('--mh', `${height()}px`);
+    barNow();
+  };
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(bar);
   measure();
   let lastY = scrollY, ticking = false;
@@ -35,12 +41,23 @@ if (bar) {
     if (!narrow.matches || goingUp || y <= 160) body.classList.remove('bar-away');
     if (goingDown || goingUp) lastY = y;
     // how much of the screen top the bar covers right now (0 while it is tucked away) – used by sticky things below it
-    root.style.setProperty('--bar-now', `${body.classList.contains('bar-away') ? 0 : bar.offsetHeight}px`);
+    barNow();
+    body.classList.toggle('far', y > innerHeight * 1.5); // shows the back-to-top button
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   bar.addEventListener('focusin', () => document.body.classList.remove('bar-away'));
   update();
+}
+
+// Back to top: glide up, bring the bar back, and put keyboard focus at the start of the page.
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  toTop.addEventListener('click', () => {
+    document.body.classList.remove('bar-away');
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector('.masthead nav a')?.focus({ preventScroll: true });
+  });
 }
 
 // Home page: underline "statement" in the bar while the statement is on screen.

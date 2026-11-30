@@ -131,6 +131,7 @@ ${canon !== null ? `<meta property="og:url" content="${abs(canon)}">` : ''}
 ${body}
 </main>
 ${key ? mediaKey() : ''}
+<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 15V3.5M4 8.5l5-5 5 5" /></svg></button>
 <footer class="colophon" id="end">
   <p>© ${new Date().getFullYear()} ${esc(T.site.name)} · ${esc(T.site.studio)}</p>
 </footer>

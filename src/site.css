@@ -221,7 +221,7 @@ html { scroll-padding-top: 72px; }
   /* Column layout: the 1 m bar rides along at the top, just under the menu bar (or the screen edge while the bar is away). */
   .scalebar {
     /* the band starts right at the bar's edge (no gap for a strip of painting to show through); the 6px of air is inside it */
-    position: sticky; left: auto; top: var(--bar-now, 0px); z-index: 2;
+    position: sticky; left: auto; top: calc(var(--bar-now, 0px) - 1px); z-index: 2; /* tucked 1px under the bar: no hairline gap */
     align-self: stretch; width: auto; height: 40px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
     background: linear-gradient(to bottom, var(--bg) 82%, transparent);
     transition: top 350ms ease;
@@ -458,3 +458,24 @@ html:active-view-transition-type(plate)::view-transition-new(root) { animation: 
 @media (hover: none), (pointer: coarse) { .loupe { display: none; } }
 @media (prefers-reduced-motion: reduce) { .loupe { transition: none; } }
 @media print { .loupe { display: none; } }
+
+/* ---------- back to top ----------
+   A quiet square on the right edge, like the docked rail. Appears once you are well down a page. */
+.to-top {
+  position: fixed; right: 0; bottom: 24px; z-index: 14;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  color: var(--mute); background: var(--bg); border: 1px solid var(--line); border-right: 0; border-radius: 0;
+  opacity: 0; visibility: hidden; transform: translateX(100%);
+  transition: transform 380ms cubic-bezier(.2, .7, .2, 1), opacity 300ms ease, color var(--fade), visibility 0s linear 380ms;
+}
+.to-top svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.to-top:hover { color: var(--fg); }
+.to-top:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+.far .to-top { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (max-width: 700px) {
+  .to-top { width: 40px; height: 40px; bottom: 14px; }
+  /* gallery pages have the docked rail at the bottom right: sit just above it */
+  .is-book .to-top, .is-sheet .to-top, .is-wall .to-top { bottom: 62px; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+@media print { .to-top { display: none; } }
