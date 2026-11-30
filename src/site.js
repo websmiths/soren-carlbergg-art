@@ -34,6 +34,8 @@ if (bar) {
     if (narrow.matches && y > 160 && goingDown) body.classList.add('bar-away');
     if (!narrow.matches || goingUp || y <= 160) body.classList.remove('bar-away');
     if (goingDown || goingUp) lastY = y;
+    // how much of the screen top the bar covers right now (0 while it is tucked away) – used by sticky things below it
+    root.style.setProperty('--bar-now', `${body.classList.contains('bar-away') ? 0 : bar.offsetHeight}px`);
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

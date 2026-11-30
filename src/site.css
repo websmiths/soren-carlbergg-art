@@ -106,7 +106,7 @@ html { scroll-padding-top: 72px; }
   body { padding-top: var(--mh, 104px); }
   html { scroll-padding-top: 56px; }
 }
-@media (prefers-reduced-motion: reduce) { .masthead, .wordmark { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .masthead, .wordmark, .scalebar { transition: none; } }
 
 .colophon { padding: 48px var(--gutter) 28px; color: var(--dim); font-size: 0.8125rem; }
 .colophon p { margin: 0; }
@@ -218,9 +218,15 @@ html { scroll-padding-top: 72px; }
   .hung figcaption { position: static; margin-top: 10px; }
   .wall { padding-left: var(--gutter); }
   .wall-count { display: none; }
-  .scalebar { position: relative; left: auto; align-self: flex-start; background: none; margin: 0; width: calc(100 * var(--u)); height: 6px; border: 1px solid var(--mute); border-top: 0; }
-  .scalebar::before { display: none; }
-  .scalebar span { top: 12px; left: 0; transform: none; }
+  /* Column layout: the 1 m bar rides along at the top, just under the menu bar (or the screen edge while the bar is away). */
+  .scalebar {
+    position: sticky; left: auto; top: calc(var(--bar-now, 0px) + 6px); z-index: 2;
+    align-self: stretch; width: auto; height: 30px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter);
+    background: linear-gradient(to bottom, var(--bg) 75%, transparent);
+    transition: top 350ms ease;
+  }
+  .scalebar::before { left: var(--gutter); top: 4px; width: calc(100 * var(--u)); height: 6px; transform: none; border: 1px solid var(--mute); border-top: 0; }
+  .scalebar span { top: 13px; left: var(--gutter); transform: none; }
 }
 
 /* ---------- single work ---------- */
