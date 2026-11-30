@@ -13,9 +13,9 @@
 10. Medium codes are right. Captions show the codes, and a "key" button opens a panel that explains them.
 11. Sizes are height × width.
 12. Both statements are now on the home page, under the painting.
-13. The contact form is fine.
+13. The contact form is fine. His phone number is on the Contact page too.
+14. Order is good: paintings and portraits newest first. Life drawings have no years, so they stay alphabetical.
 
 ## Still open
 
 7. No year, medium or size yet: **Started Out So Innocently**, **The Book of Undisclosed Truths** (2013, front & back covers).
-14. Order of works: paintings newest first, life drawings alphabetical. Any preferred order or favourites to lead with?

@@ -266,3 +266,7 @@ abbr[title] { text-decoration: none; letter-spacing: 0.04em; cursor: help; }
 .key-close:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .key-panel { transition: none; } }
 @media print { .key-toggle, .key-panel { display: none; } }
+
+.contact .phone { font-size: 1.25rem; color: var(--fg); margin: 0 0 1rem; }
+.contact .phone .m { font-size: 0.9375rem; margin-right: 0.5rem; }
+.contact .phone a { font-variant-numeric: lining-nums; }

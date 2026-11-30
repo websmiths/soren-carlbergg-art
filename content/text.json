@@ -7,6 +7,8 @@
   },
   "contact": {
     "intro": "For enquiries about works, commissions and studio visits, please write to Soren here.",
+    "phone": "+61 (0)428 855 463",
+    "phoneHref": "+61428855463",
     "endpoint": "https://api.web3forms.com/submit",
     "accessKey": "8e66cb79-bb7a-4f32-976d-12c96d2d2324"
   },

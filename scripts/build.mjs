@@ -287,6 +287,7 @@ function contactPage() {
     <p class="field"><label for="f-message">message</label><textarea id="f-message" name="message" rows="7" required></textarea></p>
     <p class="send"><button type="submit">send</button><span class="status" role="status" aria-live="polite"></span></p>
   </form>
+  ${c.phone ? `<p class="phone"><span class="m">or call</span> <a href="tel:${esc(c.phoneHref)}">${esc(c.phone)}</a></p>` : ''}
   <p class="m">${esc(T.site.studio)}</p>
 </article>`;
   return page({ title: 'Contact', body, active: 'contact/' });
